@@ -57,7 +57,7 @@ summary{padding:12px 0;color:var(--mu);font-size:15px;cursor:pointer}
 const tg = window.Telegram && window.Telegram.WebApp, app = document.getElementById('app'), nav = document.getElementById('nav');
 const kod = new URLSearchParams(location.search).get('d') || '';
 const API = /^[\w-]{20,}$/.test(kod) ? 'https://script.google.com/macros/s/' + kod + '/exec?app=1' : '';
-let band = false, D = null, tab = '', xabar = null, son = {}, izoh = '', izla = '', forma = yangiForma(), kun = null, kunR = null, kunQ = null, belgi = {}, yopish = {};
+let band = false, D = null, tab = '', xabar = null, son = {}, izoh = '', izla = '', forma = yangiForma(), kun = null, kunR = null, kunQ = null, kunP = null, belgi = {}, yopish = {};
 const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const sana = k => { const d = new Date(k * 864e5); return ('0' + d.getUTCDate()).slice(-2) + '.' + ('0' + (d.getUTCMonth() + 1)).slice(-2); };
 const butun = x => Math.max(0, Math.min(9999, parseInt(x, 10) || 0));
@@ -224,11 +224,29 @@ function hisobotKarta(h) {
   return '<div class="it"><div class="row"><div><p class="nm">' + esc(h.nom) + ' · ' + h.q.reduce((a, x) => a + x.n, 0) + ' dona</p><p class="mu">' + (h.imzo ? '' : esc(h.ism) + ', ') + h.sana + ' ' + h.soat + ' · ' + holatNomi(h.h) + '</p>' + (h.imzo ? '<p class="mu">🔐 ' + esc(h.ism) + ' · ' + esc(h.imzo) + ' · ' + h.soat + '</p>' : '') + (h.tk ? '<p class="mu">✅ Tasdiqladi: ' + esc(h.tk) + '</p>' : '') + '</div></div>' +
     h.q.map(x => '<p style="margin-top:6px">№' + esc(x.id) + ' ' + esc(x.nom) + ': <b>+' + x.n + '</b> <span class="mu">→ ' + x.keyin + (x.soni ? '/' + x.soni : '') + '</span>' + (x.brak ? ' <span class="red">brak ' + x.brak + '</span>' : '') + '</p>').join('') + (h.izoh ? '<p class="mu" style="margin-top:6px">' + esc(h.izoh) + '</p>' : '') + '</div>';
 }
+function planRow(x) {
+  const t = x.b >= x.n;
+  return '<div class="row" style="margin-top:8px"><div><p>' + (t ? '✅ ' : '') + '№' + esc(x.id) + ' ' + esc(x.nom) + '</p>' + (x.mijoz || x.izoh ? '<p class="mu">' + esc(x.mijoz) + (x.izoh ? (x.mijoz ? ' · ' : '') + '<span class="amb">' + esc(x.izoh) + '</span>' : '') + '</p>' : '') + '</div><b class="' + (t ? 'grn' : '') + '" style="white-space:nowrap">' + x.b + '/' + x.n + '</b></div>';
+}
+function planKarta(p, nom, ertaga) {
+  return '<div class="it"><div class="row"><p class="nm">' + esc(nom) + '</p><p class="mu" style="white-space:nowrap">' + (ertaga ? p.son[1] + ' dona' : p.son[0] + '/' + p.son[1] + ' dona') + '</p></div>' +
+    (ertaga ? p.q.map(x => '<p style="margin-top:8px">№' + esc(x.id) + ' ' + esc(x.nom) + ': <b>' + x.n + ' ta</b>' + (x.izoh ? ' <span class="amb">' + esc(x.izoh) + '</span>' : '') + '</p>').join('') : p.q.map(planRow).join('')) + '</div>';
+}
+function menPlan() {
+  const b = (D.plan || []).filter(p => p.k === D.men.uch)[0], e = (D.ertaga || []).filter(p => p.k === D.men.uch)[0];
+  return (b ? '<div class="card">' + planKarta(b, '📅 Bugungi plan') + '</div>' : '') + (e ? '<details class="card"><summary>Ertangi plan: ' + e.son[1] + ' dona</summary>' + planKarta(e, sana(D.bugun + 1), true) + '</details>' : '');
+}
+function hammaPlan(p, bugunmi) {
+  const e = bugunmi ? D.ertaga || [] : [], x = bugunmi ? D.planXato || [] : [];
+  return (x.length ? '<div class="msg bad">Planda tuzatiş kerak:<br>' + x.map(esc).join('<br>') + '</div>' : '') +
+    (p && p.length ? '<details class="card"' + (bugunmi ? ' open' : '') + '><summary>📅 Plan: ' + p.reduce((a, y) => a + y.son[0], 0) + '/' + p.reduce((a, y) => a + y.son[1], 0) + ' dona</summary>' + p.map(y => planKarta(y, y.nom)).join('') + '</details>' : bugunmi && D.planBor ? '<div class="card pad mu">Bugunga plan yozilmagan.</div>' : '') +
+    (e.length ? '<details class="card"><summary>Ertangi plan: ' + e.reduce((a, y) => a + y.son[1], 0) + ' dona</summary>' + e.map(y => planKarta(y, y.nom, true)).join('') + '</details>' : '');
+}
 function hisobot() {
   const u = D.uchastkalar.filter(x => x.k === D.men.uch)[0].nom, oz = D.hisobotlar.filter(x => x.nom === u)[0].r;
   const mos = D.ishlar.filter(x => !izla || (x.id + ' ' + x.nom + ' ' + x.mijoz).toLowerCase().indexOf(izla.toLowerCase()) >= 0 || son[x.id]);
   const bor = mos.filter(x => x.turibdi > 0 || (son[x.id] && jamiQ(x.id))), yoq = mos.filter(x => bor.indexOf(x) < 0);
-  return '<h1>' + esc(u) + '</h1><p class="mu" style="margin:0 4px 12px">' + D.sana + ' · hisobot ' + D.oxir + ' gaça</p>' +
+  return '<h1>' + esc(u) + '</h1><p class="mu" style="margin:0 4px 12px">' + D.sana + ' · hisobot ' + D.oxir + ' gaça</p>' + menPlan() +
     (oz.length ? '<div class="card">' + oz.map(hisobotKarta).join('') + '</div><p class="mu" style="margin:0 4px 12px">' + (oz.some(x => x.h === 'k') ? 'Qayta yuborsangiz, tasdiqlanmagan hisobot örniga tuşadi.' : 'Yana iş tugasa, faqat qöşimça sonni kiriting.') + '</p>' : '') +
     (D.qoralama && D.qoralama.q.length ? '<div class="card pad"><p>📄 Qoğozdan öqildi (' + esc(D.qoralama.ism) + '): ' + D.qoralama.q.length + ' ta model, ' + D.qoralama.q.reduce((a, x) => a + x[1], 0) + ' dona.</p><div style="height:10px"></div><button data-a="qoralama" style="width:100%">Sonlarni qöyiş</button></div>' : '') +
     (D.ishlar.length > 10 ? '<input class="t" type="search" data-i="izla" value="' + esc(izla) + '" placeholder="Model yoki № böyiça qidiriş" aria-label="Qidiriş" style="margin-bottom:10px;background:var(--card)">' : '') +
@@ -263,6 +281,7 @@ function muammo() {
 function hammasi() {
   const k = kun === null ? D.bugun : kun, r = k === D.bugun ? D.hisobotlar : kunR;
   return '<h1>Hamma uçastka</h1><div class="row" style="margin:4px 0 12px"><button data-a="kun" data-q="-1" aria-label="Oldingi kun">‹</button><div style="text-align:center">' + (k === D.bugun ? 'Bugun, ' : '') + sana(k) + '</div><button data-a="kun" data-q="1" aria-label="Keyingi kun"' + (k === D.bugun ? ' style="visibility:hidden"' : '') + '>›</button></div>' +
+    hammaPlan(k === D.bugun ? D.plan : kunP, k === D.bugun) +
     (r || []).map(u => '<div class="card">' + (u.r.map(hisobotKarta).join('') || '<div class="it"><p class="nm">' + esc(u.nom) + '</p><p class="mu">' + esc(u.brigadir) + ' · <span class="red">hisobot yöq</span></p></div>') + '</div>').join('') + qabulJurnali(k === D.bugun ? D.qabullar : kunQ);
 }
 function qabulJurnali(x) {
@@ -345,7 +364,7 @@ document.addEventListener('click', async e => {
     xabar = null;
     let matn = '';
     if (a === 'yangila') return await yukla(true, 'Tekşirilmoqda…');
-    if (a === 'kun') { const k = (kun === null ? D.bugun : kun) + Number(b.dataset.q); if (k > D.bugun || k < D.bugun - 30) return; const kr = k === D.bugun ? {} : await sorov('korish', { kun: k }, 'Yuklanmoqda…'); kunR = kr.hisobotlar || null; kunQ = kr.qabullar || null; kun = k; return chiz(); }
+    if (a === 'kun') { const k = (kun === null ? D.bugun : kun) + Number(b.dataset.q); if (k > D.bugun || k < D.bugun - 30) return; const kr = k === D.bugun ? {} : await sorov('korish', { kun: k }, 'Yuklanmoqda…'); kunR = kr.hisobotlar || null; kunP = kr.plan || null; kunQ = kr.qabullar || null; kun = k; return chiz(); }
     if (a === 'royxat') matn = (await amal('royxat', 'royxat', { uch: b.dataset.k })).matn;
     if (a === 'yubor') matn = await yubor();
     if (a === 'qabul') { const x = D.kelgan.filter(y => y.k === id)[0], n = x.oldim === undefined ? x.n : x.oldim; if (n < x.n && !await sora(x.n + ' tadan ' + n + ' ta oldingizmi? Qolgani muammo bölib yoziladi.')) return; matn = (await amal('q' + id + '_' + n, 'qabul', { k: id, n: n, f: await imzo('Qabul qiliş: ' + x.nom + ', ' + n + ' ta') })).matn; }
