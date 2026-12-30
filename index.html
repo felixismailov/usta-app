@@ -153,23 +153,83 @@ async function sorov(a, o, matn) {
       r = await fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ i: tg.initData, a: a }, o)) });
       r = await r.json();
     } catch (e) { throw new Error('Internet uzildi yoki server javob bermadi. Qayta urinib köring, ikki marta yozilmaydi.'); }
-    if (!r.ok) throw new Error(r.xato || 'Xato');
+    if (!r.ok) { const x = new Error(r.xato || 'Xato'); x.server = !!r.aniq; throw x; }
     return r;
-  } finally { document.getElementById('ov').classList.remove('on'); }
+  } finally { if (matn) document.getElementById('ov').classList.remove('on'); }
 }
 /** Bir amal uçun bitta belgi: qayta bosilsa ham server bir marta yozadi. */
 async function amal(kalit, a, o, matn) {
   belgi[kalit] = belgi[kalit] || yangiKod();
   const r = await sorov(a, Object.assign({ x: belgi[kalit] }, o), matn || 'Yuborilmoqda…');
   delete belgi[kalit];
+  yangiD = r.yangi || null;
   return r;
 }
-async function yukla(yangi, matn) {
-  D = await sorov('bosh', { yangi: yangi ? 1 : 0 }, matn);
+/* ----- Tez oçiliş: oxirgi ekran darrov körinadi, yangisi orqadan keladi ----- */
+let navbat = 0, yangiD = null, orqada = false, tarmoq = false, kelgan = null;
+function men() { try { return String(tg.initDataUnsafe.user.id); } catch (e) { return ''; } }
+function ekranSaqla() { try { localStorage.setItem('usta_ekran', JSON.stringify({ kim: men(), kun: D.bugun, vaqt: D.vaqt || Date.now(), d: D })); } catch (e) { /* mumkin emas */ } }
+function ekranOl() {
+  try {
+    const x = JSON.parse(localStorage.getItem('usta_ekran') || 'null');
+    return x && x.kim && x.kim === men() && x.kun === Math.floor((Date.now() + 18e6) / 864e5) && x.d && x.d.men ? x.d : null; // Toşkent kuni, faqat öz ekrani
+  } catch (e) { return null; }
+}
+function ekranOchir() { try { localStorage.removeItem('usta_ekran'); } catch (e) { /* mumkin emas */ } }
+function qabulQil(d) {
+  D = d; tarmoq = false;
+  if (!D.vaqt) D.vaqt = Date.now();
   const bor = tablar().map(t => t[0]);
   if (bor.indexOf(tab) < 0) tab = bor[0] || '';
   if (D.ishlar) qoralamaOl();
+  ekranSaqla();
+}
+/** Yozayotganda ekran qayta çizilmaydi: klaviatura yopilgaç çiziladi */
+let kutadi = false;
+function yumshoqChiz() {
+  const e = document.activeElement;
+  if (e && /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) && app.contains(e)) { kutadi = true; return holatYoz(); }
+  chiz(true);
+}
+document.addEventListener('focusout', () => setTimeout(() => { if (kutadi && !band) { kutadi = false; yumshoqChiz(); } }, 150));
+function holatMatni() {
+  const t = new Date(D.vaqt + 18e6), v = ('0' + t.getUTCHours()).slice(-2) + ':' + ('0' + t.getUTCMinutes()).slice(-2) + ' holatiga';
+  return tarmoq ? v + ' · yangilanmadi, bosing ↻' : orqada ? v + ' · yangilanmoqda…' : v + ' ↻';
+}
+function holatYoz() { const e = document.getElementById('hl'); if (e) e.textContent = holatMatni(); }
+function kelganQoy() {
+  const k = kelgan; kelgan = null;
+  if (!k || k.n !== navbat) return;
+  qabulQil(k.d); orqada = false; yumshoqChiz();
+  if (!k.yangi && D.eski) orqadanYukla(true);
+}
+async function orqadanYukla(yangi) {
+  const n = ++navbat;
+  orqada = true; holatYoz();
+  try {
+    const d = await sorov('bosh', { yangi: yangi ? 1 : 0 });
+    if (n !== navbat) return;
+    kelgan = { n: n, d: d, yangi: yangi };
+    if (!band) kelganQoy(); // amal ketayotgan bölsa, tugagaç qöyiladi
+  } catch (x) {
+    if (n !== navbat) return;
+    orqada = false;
+    if (x.server) { ekranOchir(); D = null; xatoEkran(x.message); } else { tarmoq = true; holatYoz(); }
+  }
+}
+async function yukla(yangi, matn) {
+  const n = ++navbat, d = await sorov('bosh', { yangi: yangi ? 1 : 0 }, matn);
+  if (n !== navbat) return;
+  qabulQil(d); orqada = false;
   chiz();
+  if (!yangi && D.eski) orqadanYukla(true);
+}
+/** Amaldan keyin: yangi holat javobning özida kelgan, jadval özgargan bölsa orqadan yangilanadi */
+async function amaldanKeyin() {
+  if (!yangiD) return yukla(true, 'Yangilanmoqda…');
+  ++navbat; orqada = false;
+  qabulQil(yangiD); yangiD = null; chiz();
+  if (D.eski) orqadanYukla(true);
 }
 function kalitQ() { return 'usta_' + D.bugun + '_' + D.men.uch; }
 function qoralamaOl() {
@@ -197,7 +257,7 @@ function chiz(joyida) {
   nav.hidden = t.length < 2;
   nav.innerHTML = t.map(x => '<button data-a="tab" data-t="' + x[0] + '"' + (x[0] === tab ? ' aria-current="page"' : '') + '>' + x[1] + (x[2] ? '<span class="bd">' + x[2] + '</span>' : '') + '</button>').join('');
   const xb = xabar ? '<div class="msg ' + (xabar.ok ? 'ok' : 'bad') + '" role="status">' + esc(xabar.t) + '</div>' : '';
-  app.innerHTML = xb + (!D.men.uch && !D.men.boshqaruvchi && !D.men.korish ? kirish() : { hisobot: hisobot, qabul: qabul, tasdiq: tasdiq, muammo: muammo, hammasi: hammasi, odamlar: odamlar }[tab]());
+  app.innerHTML = '<button class="mu" id="hl" data-a="yangila" style="display:block;margin:0 0 2px auto;padding:8px 4px;background:none;border:0;font-size:13px">' + holatMatni() + '</button>' + xb + (!D.men.uch && !D.men.boshqaruvchi && !D.men.korish ? kirish() : { hisobot: hisobot, qabul: qabul, tasdiq: tasdiq, muammo: muammo, hammasi: hammasi, odamlar: odamlar }[tab]());
   window.scrollTo(0, joyida ? y : 0);
 }
 function ayt(t, ok) { xabar = { t: t, ok: ok }; if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred(ok ? 'success' : 'error'); }
@@ -339,7 +399,7 @@ async function yubor() {
     if (!s.mid) throw new Error(x.nom + ': brak yozilgan bölişi mumkin. «Muammo» bölimini tekşiring.');
   }
   const q = ids.filter(id => son[id]).map(id => ({ id: id, n: son[id].n, brak: son[id].brak, mid: son[id].mid }));
-  const r = await amal('hisobot' + JSON.stringify(q) + izoh, 'hisobot', { q: q, izoh: izoh, f: f });
+  const r = await amal('hisobot' + JSON.stringify(q) + izoh, 'hisobot', { q: q, izoh: izoh, f: f, b: 1 });
   son = {}; izoh = ''; izla = ''; qoralamaSaqla();
   return r.matn;
 }
@@ -363,21 +423,21 @@ document.addEventListener('click', async e => {
     oz = band = true;
     xabar = null;
     let matn = '';
-    if (a === 'yangila') return await yukla(true, 'Tekşirilmoqda…');
+    if (a === 'yangila') { if (!D.men.uch && !D.men.boshqaruvchi && !D.men.korish) return await yukla(true, 'Tekşirilmoqda…'); orqadanYukla(true); return; }
     if (a === 'kun') { const k = (kun === null ? D.bugun : kun) + Number(b.dataset.q); if (k > D.bugun || k < D.bugun - 30) return; const kr = k === D.bugun ? {} : await sorov('korish', { kun: k }, 'Yuklanmoqda…'); kunR = kr.hisobotlar || null; kunP = kr.plan || null; kunQ = kr.qabullar || null; kun = k; return chiz(); }
     if (a === 'royxat') matn = (await amal('royxat', 'royxat', { uch: b.dataset.k })).matn;
     if (a === 'yubor') matn = await yubor();
-    if (a === 'qabul') { const x = D.kelgan.filter(y => y.k === id)[0], n = x.oldim === undefined ? x.n : x.oldim; if (n < x.n && !await sora(x.n + ' tadan ' + n + ' ta oldingizmi? Qolgani muammo bölib yoziladi.')) return; matn = (await amal('q' + id + '_' + n, 'qabul', { k: id, n: n, f: await imzo('Qabul qiliş: ' + x.nom + ', ' + n + ' ta') })).matn; }
-    if (a === 'muammo') { const x = (D.ishlar || []).filter(y => y.id === forma.id)[0], m = forma.masul === null ? (x && x.oldingi && /Sifat|Komplekt/.test(forma.tur) ? x.oldingi : '') : forma.masul; if (!forma.nima.trim()) throw new Error('Nima bölganini yozing.'); matn = (await amal('muammo' + [forma.tur, forma.id, forma.nima, forma.soni, m, forma.izoh].join('|'), 'muammo', { tur: forma.tur, id: forma.id, nima: forma.nima, soni: forma.soni, masul: m, izoh: forma.izoh, rasm: forma.rasm })).matn; forma = yangiForma(); }
-    if (a === 'yop') { matn = (await amal('y' + id, 'yop', { n: Number(id), izoh: yopish.izoh })).matn; yopish = {}; }
-    if (a === 'tasdiq') { if (v === '0' && !await sora('Hisobot brigadirga qaytarilsinmi?')) return; matn = (await amal('t' + id + v, 'tasdiq', { k: id, kun: Number(b.dataset.kun), ha: v === '1', f: v === '1' ? await imzo('Hisobotni tasdiqlab, jadvalga yoziş') : null }, v === '1' ? 'Jadvalga yozilmoqda…' : '')).matn; }
-    if (a === 'odam') { if (b.dataset.s && !await sora('Ruxsati olib taşlansinmi?')) return; matn = (await amal('o' + id + v + (b.dataset.k || ''), 'odam', { id: id, amal: v, uch: b.dataset.k || '' })).matn; }
-    if (a === 'telefon') { if (!await sora('Eski telefoni uziladi, yangisini ulay oladi. Uning özi söraganiga işonçingiz komilmi?')) return; matn = (await amal('tel' + id, 'odam', { id: id, amal: 'telefon' })).matn; }
-    if (a === 'boyoq') matn = (await amal('b' + id, 'boyoq', { id: id, t: v })).matn;
+    if (a === 'qabul') { const x = D.kelgan.filter(y => y.k === id)[0], n = x.oldim === undefined ? x.n : x.oldim; if (n < x.n && !await sora(x.n + ' tadan ' + n + ' ta oldingizmi? Qolgani muammo bölib yoziladi.')) return; matn = (await amal('q' + id + '_' + n, 'qabul', { b: 1, k: id, n: n, f: await imzo('Qabul qiliş: ' + x.nom + ', ' + n + ' ta') })).matn; }
+    if (a === 'muammo') { const x = (D.ishlar || []).filter(y => y.id === forma.id)[0], m = forma.masul === null ? (x && x.oldingi && /Sifat|Komplekt/.test(forma.tur) ? x.oldingi : '') : forma.masul; if (!forma.nima.trim()) throw new Error('Nima bölganini yozing.'); matn = (await amal('muammo' + [forma.tur, forma.id, forma.nima, forma.soni, m, forma.izoh].join('|'), 'muammo', { b: 1, tur: forma.tur, id: forma.id, nima: forma.nima, soni: forma.soni, masul: m, izoh: forma.izoh, rasm: forma.rasm })).matn; forma = yangiForma(); }
+    if (a === 'yop') { matn = (await amal('y' + id, 'yop', { b: 1, n: Number(id), izoh: yopish.izoh })).matn; yopish = {}; }
+    if (a === 'tasdiq') { if (v === '0' && !await sora('Hisobot brigadirga qaytarilsinmi?')) return; matn = (await amal('t' + id + v, 'tasdiq', { b: 1, k: id, kun: Number(b.dataset.kun), ha: v === '1', f: v === '1' ? await imzo('Hisobotni tasdiqlab, jadvalga yoziş') : null }, v === '1' ? 'Jadvalga yozilmoqda…' : '')).matn; }
+    if (a === 'odam') { if (b.dataset.s && !await sora('Ruxsati olib taşlansinmi?')) return; matn = (await amal('o' + id + v + (b.dataset.k || ''), 'odam', { b: 1, id: id, amal: v, uch: b.dataset.k || '' })).matn; }
+    if (a === 'telefon') { if (!await sora('Eski telefoni uziladi, yangisini ulay oladi. Uning özi söraganiga işonçingiz komilmi?')) return; matn = (await amal('tel' + id, 'odam', { b: 1, id: id, amal: 'telefon' })).matn; }
+    if (a === 'boyoq') matn = (await amal('b' + id, 'boyoq', { b: 1, id: id, t: v })).matn;
     ayt(matn || 'Bajarildi', true);
-    await yukla(true, 'Yangilanmoqda…');
+    await amaldanKeyin();
   } catch (x) { ayt(x.message, false); if (D) chiz(); else xatoEkran(x.message); }
-  finally { if (oz) band = false; }
+  finally { if (oz) { band = false; kelganQoy(); } }
 });
 document.addEventListener('input', e => {
   const i = e.target.dataset.i, id = e.target.dataset.id, v = e.target.value;
@@ -391,11 +451,16 @@ document.addEventListener('change', async e => {
   if (['son', 'brak', 'qson', 'fson'].indexOf(i) >= 0) { qoy(i, id, t.value, Number(t.dataset.max)); return chiz(true); }
   if (i === 'fid' && t.tagName === 'SELECT') { forma.id = t.value; return chiz(true); }
   if (i === 'rasm' && t.files[0]) { try { const r = await kichik(t.files[0]); if (t.dataset.tur === 'forma') forma.rasm = r; else son[id].rasm = r; xabar = null; } catch (x) { ayt(x.message, false); } return chiz(true); }
-  if (i === 'ouch') { try { ayt((await amal('u' + id + t.value, 'odam', { id: id, amal: 'uch', uch: t.value })).matn, true); await yukla(true); } catch (x) { ayt(x.message, false); chiz(); } }
+  if (i === 'ouch') { try { ayt((await amal('u' + id + t.value, 'odam', { id: id, amal: 'uch', uch: t.value, b: 1 })).matn, true); await amaldanKeyin(); } catch (x) { ayt(x.message, false); chiz(); } }
 });
 function xatoEkran(t) { app.innerHTML = '<div class="msg bad" role="alert">' + esc(t) + '</div><button class="pr" id="qayta">Qayta urinib köriş</button>'; document.getElementById('qayta').onclick = boshla; }
 function boshla() { bioOch(); app.innerHTML = '<p class="mu" style="padding:40px 0;text-align:center">Yuklanmoqda…</p>'; yukla(false).catch(x => xatoEkran(x.message)); }
-boshla();
+function och() {
+  const d = ekranOl();
+  if (!d || !API) return boshla();
+  bioOch(); qabulQil(d); chiz(); orqadanYukla(false);
+}
+och();
 })();
 </script>
 </body>
