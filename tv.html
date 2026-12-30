@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<meta name="robots" content="noindex">
+<title>Usta TV</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#0e1621;color:#f3f6f9;font-family:Inter,"Segoe UI",Roboto,"Samsung One","LG Smart UI",Arial,sans-serif}
+#s{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;padding:34px 48px 20px}
+.hd{height:64px;position:relative}.hd h1{font-size:48px;line-height:64px}.hd p{position:absolute;right:0;top:0;line-height:64px;font-size:30px;color:#93a3b3}.hd .esk{color:#f2b632}
+.c{position:absolute;background:#17212b;border-radius:24px;padding:24px 32px;overflow:hidden}
+h2{font-size:30px;line-height:38px;font-weight:600;color:#b4c1cd}
+.r{display:flex;justify-content:space-around;align-items:center;position:absolute;left:20px;right:20px;top:66px;bottom:16px}.r div{text-align:center;font-size:30px;line-height:36px}.r small{display:block;color:#93a3b3;font-size:26px}
+.d{position:absolute;left:32px;top:66px;bottom:20px;display:flex;align-items:center}.l{position:absolute;right:36px;top:66px;bottom:20px;display:flex;flex-direction:column;justify-content:center}
+.l div{display:flex;align-items:center;font-size:30px;line-height:36px;padding:8px 0}.l i{width:22px;height:22px;border-radius:6px;margin-right:16px;flex:none}.l span{flex:1;padding-right:12px}.l b{font-size:34px}
+.v{position:absolute;left:24px;right:24px;top:62px;bottom:14px}.v svg{width:100%;height:100%;display:block}
+.bo{position:absolute;left:40px;right:40px;top:70px;bottom:30px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:32px;line-height:46px;color:#93a3b3}
+#n{position:absolute;left:0;right:0;bottom:12px;text-align:center}#n i{display:inline-block;width:13px;height:13px;border-radius:50%;background:#33424f;margin:0 7px}#n i.on{background:#f3f6f9}
+#k{text-align:center;padding-top:60px}#k h1{font-size:56px}#k p{font-size:32px;color:#93a3b3;margin:18px 0}#ko{font-size:84px;letter-spacing:16px;height:110px;line-height:110px;font-weight:700}
+#kb{width:560px;margin:10px auto}#kb button{width:172px;height:104px;margin:6px;font-size:44px;border:4px solid transparent;border-radius:18px;background:#17212b;color:#f3f6f9;font-family:inherit}#kb button:focus{border-color:#3987e5;background:#223140;outline:0}
+#x{color:#ff7a6b;font-size:30px;min-height:44px}
+</style>
+</head>
+<body>
+<div id="s"></div>
+<script>
+/* TV ekrani. Eski TV brauzerlari uçun sodda JavaScript. Server manzili oçiq yozilmagan, 8 xonali kod bilan oçiladi. */
+(function () {
+'use strict';
+var MANZIL = 'ecece37fe226ff9422e20dd39ad758a5453f1b190559b57d0e6f26df2cebd8960d48577cfc4d78003e67cf19c64db60316d564a671a607a8e0badfa560b302dbd3e1c5c287f88bd8';
+var S = document.getElementById('s'), D = null, sah = 0, xatoVaqt = 0, API = '', kod = '', T = '', kutT = null, almT = null, yukT = null, yukT2 = null, kutB = 0;
+var G = '#1fae78', B = '#3987e5', O = '#e2672f', V = '#9085e9', N = '#76828e', Y = '#f2b632';
+var MR = [G, B, O, V, N], MN = ['Örnatildi', 'Örnatiş mumkin', 'Joy tayyor emas', 'Xitoydan kutilmoqda', 'Sababi yozilmagan'];
+function olch() { var k = Math.min(window.innerWidth / 1920, window.innerHeight / 1080); S.style.transform = 'scale(' + k + ')'; S.style.webkitTransform = 'scale(' + k + ')'; S.style.left = (window.innerWidth - 1920 * k) / 2 + 'px'; S.style.top = (window.innerHeight - 1080 * k) / 2 + 'px'; }
+window.onresize = olch; olch();
+function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* mumkin emas */ } return null; }
+function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function ikki(n) { return ('0' + n).slice(-2); }
+function kunM(k) { var d = new Date(k * 864e5); return ikki(d.getUTCDate()) + '.' + ikki(d.getUTCMonth() + 1); }
+function P(a, b) { return b ? Math.floor(a * 100 / b) : 0; }
+
+/* SHA-256: eski brauzerlarda ham işlaydi */
+var KK = (function () { var p = [], n = 2, i; while (p.length < 64) { for (i = 2; i * i <= n && n % i; i++); if (i * i > n) p.push(Math.floor((Math.pow(n, 1 / 3) % 1) * 4294967296)); n++; } return p; })();
+function sha(b) {
+  var h = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19], m = b.slice(), l = b.length * 8, i, j, w = [], r = [];
+  m.push(128); while (m.length % 64 !== 56) m.push(0); m.push(0, 0, 0, 0, l >>> 24, l >>> 16 & 255, l >>> 8 & 255, l & 255);
+  function R(x, n) { return x >>> n | x << 32 - n; }
+  for (i = 0; i < m.length; i += 64) {
+    for (j = 0; j < 64; j++) w[j] = j < 16 ? m[i + j * 4] << 24 | m[i + j * 4 + 1] << 16 | m[i + j * 4 + 2] << 8 | m[i + j * 4 + 3] : (R(w[j - 2], 17) ^ R(w[j - 2], 19) ^ w[j - 2] >>> 10) + w[j - 7] + (R(w[j - 15], 7) ^ R(w[j - 15], 18) ^ w[j - 15] >>> 3) + w[j - 16] | 0;
+    var a = h[0], c = h[1], d = h[2], e = h[3], f = h[4], g = h[5], y = h[6], z = h[7];
+    for (j = 0; j < 64; j++) {
+      var t1 = z + (R(f, 6) ^ R(f, 11) ^ R(f, 25)) + (f & g ^ ~f & y) + KK[j] + w[j] | 0, t2 = (R(a, 2) ^ R(a, 13) ^ R(a, 22)) + (a & c ^ a & d ^ c & d) | 0;
+      z = y; y = g; g = f; f = e + t1 | 0; e = d; d = c; c = a; a = t1 + t2 | 0;
+    }
+    h = [h[0] + a | 0, h[1] + c | 0, h[2] + d | 0, h[3] + e | 0, h[4] + f | 0, h[5] + g | 0, h[6] + y | 0, h[7] + z | 0];
+  }
+  for (i = 0; i < 8; i++) r.push(h[i] >>> 24, h[i] >>> 16 & 255, h[i] >>> 8 & 255, h[i] & 255);
+  return r;
+}
+function bayt(t) { var r = [], i; for (i = 0; i < t.length; i++) r.push(t.charCodeAt(i) & 255); return r; }
+function och(k) {
+  var h = bayt('usta-tv-manzil:' + k), i, r = '', q = [];
+  for (i = 0; i < 20000; i++) h = sha(h);
+  for (i = 0; i < MANZIL.length / 2; i++) { if (i % 32 === 0) q = sha(h.concat([i / 32])); r += String.fromCharCode(parseInt(MANZIL.substr(i * 2, 2), 16) ^ q[i % 32]); }
+  return /^AKf[\w-]+$/.test(r) ? r : '';
+}
+
+function sorov(o, ok, xato) {
+  var x = new XMLHttpRequest();
+  x.open('POST', 'https://script.google.com/macros/s/' + API + '/exec?app=1'); x.timeout = 60000;
+  x.onload = function () { var j; try { j = JSON.parse(x.responseText); } catch (e) { return xato('Server javob bermadi.'); } if (j.ok) ok(j); else xato(j.xato || 'Xato', j.uzildi); };
+  x.onerror = x.ontimeout = function () { xato('Internet yöq.'); };
+  o.t = T; x.send(JSON.stringify(o));
+}
+
+/* ----- Ulaş ----- */
+function kodEkran(xb) {
+  kod = ''; D = null; clearTimeout(kutT); clearInterval(almT); clearInterval(yukT); clearInterval(yukT2); kutB = 0;
+  var t = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', 'OK'], h = '';
+  for (var i = 0; i < 12; i++) h += '<button data-k="' + t[i] + '">' + t[i] + '</button>';
+  S.innerHTML = '<div id="k"><h1>Usta TV</h1><p>Telegramda Usta botiga <b style="color:#f3f6f9">/tv</b> deb yozing va u bergan 8 xonali kodni kiriting</p><div id="ko"></div><div id="x">' + esc(xb || '') + '</div><div id="kb">' + h + '</div></div>';
+  kodYoz(); S.querySelector('[data-k="5"]').focus();
+}
+function kodYoz() { var k = document.getElementById('ko'); if (k) k.innerHTML = (kod + '________').slice(0, 8).replace(/(.{4})/, '$1 '); }
+function bos(k) {
+  if (D || !document.getElementById('ko')) return;
+  if (k === '⌫') kod = kod.slice(0, -1); else if (k === 'OK') { if (kod.length === 8) return tekshir(); } else if (kod.length < 8) kod += k;
+  kodYoz(); if (kod.length === 8 && k !== 'OK') tekshir();
+}
+function tekshir() {
+  document.getElementById('x').innerHTML = 'Tekşirilmoqda…';
+  setTimeout(function () {
+    API = och(kod);
+    if (!API) return kodEkran('Kod notögri. Qaytadan kiriting.');
+    ls('usta_tv', API); ula();
+  }, 50);
+}
+function ula() {
+  sorov({ a: 'tv_ula' }, function (j) {
+    if (j.holat === 'ok') return boshla();
+    if (j.raqam) ls('usta_tv_r', j.raqam);
+    if (!kutB) kutB = Date.now(); if (Date.now() - kutB > 8e5) { kutB = 0; return kodEkran('Ruxsat kelmadi. Kodni qayta kiriting.'); }
+    S.innerHTML = '<div id="k" style="padding-top:260px"><h1>Ruxsat kutilyapti</h1><p>Usta botiga sörov bordi. Raqam mos bölsa, «✅ Ulansin» ni bosing</p><div id="ko">' + esc(ls('usta_tv_r') || '') + '</div></div>';
+    kutT = setTimeout(ula, 10000);
+  }, function (x) { kodEkran(x); });
+}
+S.onclick = function (e) { var k = e.target.getAttribute && e.target.getAttribute('data-k'); if (k) bos(k); };
+document.onkeydown = function (e) {
+  var c = e.keyCode;
+  if (c >= 48 && c <= 57) bos(String(c - 48)); else if (c >= 96 && c <= 105) bos(String(c - 96)); else if (c === 8) { if (document.getElementById('ko')) { bos('⌫'); e.preventDefault(); } }
+  else if (c >= 37 && c <= 40) {
+    if (D) { if (c === 37) otk(-1); if (c === 39) otk(1); return; }
+    var b = [].slice.call(document.querySelectorAll('#kb button')), i = b.indexOf(document.activeElement), y = i + (c === 37 ? -1 : c === 39 ? 1 : c === 38 ? -3 : 3);
+    if (b.length) { (b[y] || b[i] || b[4]).focus(); e.preventDefault(); }
+  }
+};
+
+/* ----- Grafiklar ----- */
+function halqa(p, w, r) { var c = 2 * Math.PI * 42; return '<svg viewBox="0 0 100 100" width="' + w + '" height="' + w + '"><circle cx="50" cy="50" r="42" fill="none" stroke="#26333f" stroke-width="11"/>' + (p ? '<circle cx="50" cy="50" r="42" fill="none" stroke="' + r + '" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + c * Math.min(p, 100) / 100 + ' ' + c + '" transform="rotate(-90 50 50)"/>' : '') + '<text x="50" y="59" text-anchor="middle" font-size="25" font-weight="700" fill="#f3f6f9">' + p + '%</text></svg>'; }
+function rang(p) { return p >= 70 ? G : p >= 40 ? Y : O; }
+function halqalar(q, w) { return '<div class="r">' + q.map(function (x) { var p = P(x[1], x[2]); return '<div>' + halqa(p, w, x[3] || rang(p)) + '<br>' + esc(x[0]) + '<small>' + x[1] + ' / ' + x[2] + '</small></div>'; }).join('') + '</div>'; }
+function donut(q, w, t1, t2, ong, birinchi) {
+  var T = q.reduce(function (a, x) { return a + x[1]; }, 0), c = 2 * Math.PI * 38, o = 0, h = '', l = '';
+  q.forEach(function (x, i) {
+    if (!x[1]) return;
+    var u = c * x[1] / T, f = x[1] * 100 / T;
+    h += '<circle cx="50" cy="50" r="38" fill="none" stroke="' + x[2] + '" stroke-width="17" stroke-dasharray="' + Math.max(u - 1, .5) + ' ' + c + '" stroke-dashoffset="' + -o + '" transform="rotate(-90 50 50)"/>'; o += u;
+    l += '<div><i style="background:' + x[2] + '"></i><span>' + esc(x[0]) + '</span><b>' + (birinchi && !i ? Math.floor(f) : f < .5 ? '&lt;1' : Math.round(f)) + '%</b></div>';
+  });
+  return '<div class="d"><svg viewBox="0 0 100 100" width="' + w + '" height="' + w + '"><circle cx="50" cy="50" r="38" fill="none" stroke="#26333f" stroke-width="' + (T ? 0 : 17) + '"/>' + h + '<text x="50" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#f3f6f9">' + t1 + '</text><text x="50" y="63" text-anchor="middle" font-size="8" fill="#a9b7c5">' + t2 + '</text></svg></div><div class="l" style="left:' + ong + 'px">' + l + '</div>';
+}
+function tx(x, y, s, t, r, q) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + s + '" fill="' + (r || '#dfe6ec') + '"' + (q ? ' font-weight="700"' : '') + '>' + esc(t) + '</text>'; }
+function ustun(q, w, h) { var b = w / q.length, o = ''; q.forEach(function (x, i) { var y = h * Math.min(x[1], 100) / 100, X = i * b; o += '<rect x="' + (X + b * .18) + '" y="' + (50 + h - y) + '" width="' + b * .64 + '" height="' + Math.max(y, 3) + '" rx="8" fill="' + rang(x[1]) + '"/>' + tx(X + b / 2, 38 + h - y, 36, x[1] + '%', '#f3f6f9', 1) + tx(X + b / 2, 90 + h, 27, x[0]) + tx(X + b / 2, 122 + h, 22, x[2], '#93a3b3'); }); return '<div class="v"><svg viewBox="0 0 ' + w + ' ' + (h + 130) + '"><line x1="0" x2="' + w + '" y1="' + (50 + h) + '" y2="' + (50 + h) + '" stroke="#33424f" stroke-width="2"/>' + o + '</svg></div>'; }
+function bosh(t) { return '<div class="bo">' + t + '</div>'; }
+function chiziq(pf, w, h) {
+  var q = pf.filter(function (x) { return x[2] > 0; });
+  if (q.length < 2) return bosh('Grafik kamida 2 kunlik plan va hisobotdan keyin çiqadi.');
+  var X = function (i) { return 60 + i * (w - 120) / (q.length - 1); }, Yv = function (v) { return 30 + h - h * Math.min(v, 100) / 100; }, p = q.map(function (x, i) { return X(i) + ',' + Yv(P(x[1], x[2])); }).join(' '), o = '', e = q.length - 1, qad = Math.ceil(q.length / 7);
+  [0, 50, 100].forEach(function (v) { o += '<line x1="60" x2="' + (w - 60) + '" y1="' + Yv(v) + '" y2="' + Yv(v) + '" stroke="#26333f" stroke-width="2"/>' + tx(28, Yv(v) + 8, 22, v, '#93a3b3'); });
+  o += '<polygon points="' + X(0) + ',' + Yv(0) + ' ' + p + ' ' + X(e) + ',' + Yv(0) + '" fill="' + G + '" opacity=".18"/><polyline points="' + p + '" fill="none" stroke="' + G + '" stroke-width="5" stroke-linejoin="round"/><circle cx="' + X(e) + '" cy="' + Yv(P(q[e][1], q[e][2])) + '" r="9" fill="' + G + '"/>' + tx(X(e), Yv(P(q[e][1], q[e][2])) - 16, 32, P(q[e][1], q[e][2]) + '%', '#f3f6f9', 1);
+  q.forEach(function (x, i) { if ((e - i) % qad === 0) o += tx(X(i), h + 70, 22, kunM(x[0]), '#93a3b3'); });
+  return '<div class="v"><svg viewBox="0 0 ' + w + ' ' + (h + 84) + '">' + o + '</svg></div>';
+}
+function planfakt(pf, w, h) {
+  var q = pf.slice(-7), M = Math.max.apply(null, q.map(function (x) { return Math.max(x[1], x[2]); })), b = w / 7, o = '', kn = ['Ya', 'Du', 'Se', 'Ço', 'Pa', 'Ju', 'Şa'];
+  if (!M) return bosh('Oxirgi 7 kunda plan ham, hisobot ham yöq.');
+  q.forEach(function (x, i) {
+    var a = h * x[1] / M, p = h * x[2] / M, X = i * b + b * .14, t = kn[new Date(x[0] * 864e5).getUTCDay()] + ' ' + kunM(x[0]).slice(0, 2);
+    o += '<rect x="' + X + '" y="' + (44 + h - p) + '" width="' + b * .34 + '" height="' + p + '" rx="6" fill="#44566a"/><rect x="' + (X + b * .37) + '" y="' + (44 + h - a) + '" width="' + b * .34 + '" height="' + a + '" rx="6" fill="' + (x[1] >= x[2] ? G : O) + '"/>' + (x[2] ? tx(X + b * .36, 30 + h - Math.max(a, p), 30, P(x[1], x[2]) + '%', '#f3f6f9', 1) : '') + tx(X + b * .36, h + 80, 26, t);
+  });
+  return '<div class="v"><svg viewBox="0 0 ' + w + ' ' + (h + 92) + '">' + o + '</svg></div>';
+}
+function turlar(q, w, h) {
+  var b = w / q.length, o = '';
+  q.forEach(function (x, i) {
+    var T = x[1] + x[2] + x[3] + x[4] + x[5], y = 50 + h, X = i * b;
+    for (var k = 1; k < 6; k++) if (x[k]) { var u = h * x[k] / T; y -= u; o += '<rect x="' + (X + b * .17) + '" y="' + (y + 1.5) + '" width="' + b * .66 + '" height="' + Math.max(u - 3, 2) + '" rx="4" fill="' + MR[k - 1] + '"/>'; }
+    o += tx(X + b / 2, 38, 34, P(x[1], x[6]) + '%', '#f3f6f9', 1) + tx(X + b / 2, 88 + h, 26, x[0].replace(/ \(.*| va .*/, ''));
+  });
+  return '<div class="v"><svg viewBox="0 0 ' + w + ' ' + (h + 100) + '">' + o + '</svg></div>';
+}
+function kunlik(q, w, h) {
+  var M = Math.max.apply(null, q), b = w / 14, o = '';
+  if (!M) return bosh('Oxirgi 14 kunda tasdiqlangan montaj yöq.<br>Montajçilar hisobot bergaç, grafik çiqadi.');
+  q.forEach(function (v, i) { var y = h * v / M; o += '<rect x="' + (i * b + b * .18) + '" y="' + (44 + h - y) + '" width="' + b * .64 + '" height="' + Math.max(y, 2) + '" rx="' + (v ? 7 : 0) + '" fill="' + (v ? B : '#33424f') + '"/>' + (v ? tx(i * b + b / 2, 32 + h - y, 28, v, '#f3f6f9', 1) : '') + (i % 2 ? tx(i * b + b / 2, h + 80, 22, kunM(D.kun - 13 + i), '#93a3b3') : ''); });
+  return '<div class="v"><svg viewBox="0 0 ' + w + ' ' + (h + 92) + '">' + o + '</svg></div>';
+}
+function karta(x, y, w, h, t, ich) { return '<div class="c" style="left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px"><h2>' + t + '</h2>' + ich + '</div>'; }
+
+/* ----- Sahifalar ----- */
+function umumiy() {
+  var j = [0, 0], q = [['Işlab çiqariş', D.tayyor, D.dona]], m = D.muddat;
+  D.montaj.forEach(function (o) { j[0] += o.x[0]; j[1] += o.x[5]; });
+  if (D.montaj.length) q.push(['Montaj', j[0], j[1]]);
+  return ['Cantrass: umumiy', karta(48, 122, 900, 430, 'Umumiy tayyorlik, dona', halqalar(q, 260)) +
+    karta(972, 122, 900, 430, 'Oçiq buyurtmalar muddati', donut([['Keçikkan', m[0], O], ['7 kun içida', m[1], Y], ['Keyinroq', m[2], B], ['Muddati yozilmagan', m[3], N]], 310, D.ochiq, 'buyurtma', 390)) +
+    karta(48, 576, 900, 450, 'Uçastkalar tayyorligi', ustun(D.uch.map(function (x) { return [x.nom, P(x.t, x.n), x.t + '/' + x.n]; }), 1000, 290)) +
+    karta(972, 576, 900, 450, 'Plan bajarilişi, kunma-kun', chiziq(D.pf, 1000, 310))];
+}
+function ishlab() {
+  var q = D.uch.filter(function (x) { return x.nav; }).sort(function (a, b) { return b.nav - a.nav; }), r = [O, B, V, Y, G, N];
+  return ['Işlab çiqariş', karta(48, 122, 1824, 394, 'Uçastkalar tayyorligi', halqalar(D.uch.map(function (x) { return [x.nom, x.t, x.n]; }), 215)) +
+    karta(48, 540, 840, 486, 'Navbatda turgan iş qayerda yiğilgan', q.length ? donut(q.map(function (x, i) { return [x.nom, x.nav, r[i]]; }), 340, q.reduce(function (a, x) { return a + x.nav; }, 0), 'dona', 410) : bosh('Navbat yöq.')) +
+    karta(912, 540, 960, 486, 'Plan (kulrang) va fakt, oxirgi 7 kun', planfakt(D.pf, 1000, 320))];
+}
+function montaj(o) {
+  var k = o.muddat === null ? '' : o.muddat < D.kun ? ' · muddatdan ' + (D.kun - o.muddat) + ' kun ötdi' : ' · ' + (o.muddat - D.kun) + ' kun qoldi';
+  return ['Montaj: ' + esc(o.nom) + '<span style="font-size:32px;font-weight:400;color:' + (o.muddat !== null && o.muddat < D.kun ? '#ff7a6b' : '#93a3b3') + '">' + k + '</span>', karta(48, 122, 830, 440, 'Obyekt holati', donut(MN.map(function (n, i) { return [n, o.x[i], MR[i]]; }), 330, P(o.x[0], o.x[5]) + '%', 'örnatildi', 400, 1)) +
+    karta(902, 122, 970, 440, 'Turlari böyiça', turlar(o.tur, 1100, 310)) +
+    karta(48, 586, 830, 440, 'Joylar böyiça', halqalar(o.joy, 210)) + karta(902, 586, 970, 440, 'Kunlik montaj, dona', kunlik(o.kun, 1100, 330))];
+}
+function sahifalar() { return [umumiy, ishlab].concat(D.montaj.map(function (o) { return function () { return montaj(o); }; })); }
+function chiz() {
+  if (!D) return;
+  var f = sahifalar(), t = new Date(D.vaqt + 18e6), n = '', q; sah = (sah + f.length) % f.length; q = f[sah]();
+  for (var i = 0; i < f.length; i++) n += '<i' + (i === sah ? ' class="on"' : '') + '></i>';
+  var esk = Date.now() - D.vaqt > 25 * 6e4;
+  S.innerHTML = '<div class="hd"><h1>' + q[0] + '</h1><p' + (esk ? ' class="esk"' : '') + '>' + (esk ? '⚠ eski maʼlumot · ' : '') + kunM(D.kun) + ' · ' + ikki(t.getUTCHours()) + ':' + ikki(t.getUTCMinutes()) + ' holatiga</p></div>' + q[1] + '<div id="n">' + n + '</div>';
+}
+function otk(q) { sah += q; chiz(); clearInterval(almT); almT = setInterval(function () { sah++; chiz(); }, 20000); }
+function yukla() {
+  sorov({ a: 'tv_bosh' }, function (j) { var b = !D; D = j.d; if (b) otk(0); else chiz(); }, function (x, uz) {
+    if (uz) { ls('usta_tv', null); return kodEkran('Bu TV uzilgan. Qayta ulaş uçun kodni kiriting.'); }
+    if (!D) S.innerHTML = '<div id="k" style="padding-top:380px"><h1>' + esc(x) + '</h1><p>Bir daqiqada özi qayta urinadi</p></div>';
+  });
+}
+function boshla() {
+  if (!D) S.innerHTML = '<div id="k" style="padding-top:420px"><h1>Yuklanmoqda…</h1></div>';
+  yukla(); clearInterval(yukT); yukT = setInterval(function () { if (D) yukla(); }, 3e5);
+  clearInterval(yukT2); yukT2 = setInterval(function () { if (!D) yukla(); }, 6e4);
+}
+setTimeout(function () { location.reload(); }, 12 * 36e5); // sutkada ikki marta yangi versiyani oladi
+
+T = ls('usta_tv_t') || '';
+if (!/^[0-9a-f]{40}$/.test(T)) { T = ''; var a = window.crypto && crypto.getRandomValues ? crypto.getRandomValues(new Uint8Array(20)) : null; for (var i = 0; i < 20; i++) T += ('0' + (a ? a[i] : Math.floor(Math.random() * 256)).toString(16)).slice(-2); ls('usta_tv_t', T); }
+API = ls('usta_tv') || '';
+if (/^AKf[\w-]+$/.test(API)) boshla(); else kodEkran(); // uzilgan TV özi qayta sörov yubormaydi, kod söraydi
+})();
+</script>
+</body>
+</html>
