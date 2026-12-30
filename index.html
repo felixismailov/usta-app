@@ -32,7 +32,7 @@ textarea{min-height:70px;resize:vertical}label{display:block;font-size:14px;colo
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}.two .pr{min-height:44px}
 .brk{background:var(--soft);border-radius:10px;padding:10px 12px;margin-top:8px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--ln);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{flex:1;max-width:155px;background:none;border-radius:0;min-height:58px;font-size:14px;color:var(--mu);padding:0 4px}
+nav button{flex:1;max-width:155px;background:none;border-radius:0;min-height:58px;font-size:13.5px;color:var(--mu);padding:0 4px}
 nav button[aria-current=page]{color:var(--ac);font-weight:600;box-shadow:inset 0 2px 0 var(--ac)}
 .bd{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;line-height:20px;font-weight:600;margin-left:4px}
 .msg{border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--card);border-left:4px solid var(--ac);white-space:pre-line}
@@ -44,6 +44,19 @@ summary{padding:12px 0;color:var(--mu);font-size:15px;cursor:pointer}
 #dl>div{background:var(--card);border-radius:16px;padding:20px;width:100%;max-width:380px}#dl h2{color:var(--tx);font-size:19px;margin:0 0 8px}
 #dl .pin{font-size:28px;letter-spacing:14px;text-align:center;margin:6px 0 4px}#dl .er{color:var(--red);font-size:14px;min-height:20px;margin:4px 0 8px}
 .th{max-width:100%;max-height:170px;border-radius:10px;display:block;margin-top:8px}
+:root{--v1:#0ca30c;--v2:#2a78d6;--v3:#eb6834;--v4:#4a3aa7;--v5:#8b939c}:root.dk{--v1:#199e70;--v2:#3987e5;--v3:#d95926;--v4:#9085e9;--v5:#7f8994}
+.hl{display:block;margin:0 0 2px auto;padding:8px 4px;background:none;font-size:13px;color:var(--mu)}nav button{position:relative}nav .bd{position:absolute;top:4px;right:50%;margin:0 -34px 0 0;min-width:18px;line-height:18px;font-size:11px;padding:0 5px}
+.sw{min-height:38px;font-size:14px;font-weight:600;padding:0 12px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;flex:none}
+.sb{display:flex;gap:2px;height:12px;border-radius:4px;overflow:hidden;background:var(--soft);margin-top:6px}.sb span{min-width:3px}
+.af{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px}
+.tls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tl{background:var(--soft);border-radius:10px;padding:10px 12px}.tl b{display:block;font-size:22px;line-height:1.2}.tl span{font-size:13px;color:var(--mu)}.tl.yom b{color:var(--red)}
+.kb{display:flex;gap:2px;align-items:flex-end;margin-top:12px}.kb div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}.kb em{font-style:normal;font-size:12px}.kb u{display:block;width:100%;max-width:26px;background:var(--v2);border-radius:4px 4px 0 0;text-decoration:none}.kb u.nol{background:var(--ln);border-radius:0}.kb s{font-size:11px;color:var(--mu);text-decoration:none;height:16px;white-space:nowrap;margin-top:3px}
+.hb{display:grid;grid-template-columns:92px 1fr 34px;gap:8px;align-items:center;font-size:14px;padding:4px 0}.hb div{height:12px}.hb u{display:block;height:12px;background:var(--v2);border-radius:0 4px 4px 0;min-width:1px}.hb b{text-align:right}
+.sk{flex-wrap:nowrap;overflow-x:auto;margin:0 0 10px;padding-bottom:2px}.sk button{flex:none;min-height:40px;font-size:14px;background:var(--card)}
+.row>div.mt:first-child{flex:none;width:46px;height:46px;border-radius:8px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}.mt+div{min-width:0;flex:1}.mt img{max-width:100%;max-height:100%}
+.pw{overflow:auto;max-height:62vh;border-radius:8px;background:#fff;-webkit-overflow-scrolling:touch}.pi{position:relative;touch-action:pan-x pan-y}.pi img{width:100%;display:block}
+.nq{position:absolute;transform:translate(-50%,-50%);min-height:26px;min-width:26px;height:26px;padding:0 5px;border-radius:13px;color:#fff;font-size:12px;font-weight:700;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}.nq::after{content:"";position:absolute;inset:-8px}.nq.tn{outline:3px solid var(--tx)}
 </style>
 </head>
 <body>
@@ -64,7 +77,8 @@ const butun = x => Math.max(0, Math.min(9999, parseInt(x, 10) || 0));
 const yangiKod = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 function yangiForma() { return { tur: '', id: '', nima: '', soni: 0, masul: null, izoh: '', rasm: '' }; }
 
-if (tg) { tg.ready(); tg.expand(); }
+let bolim = '';
+if (tg) { tg.ready(); tg.expand(); if (tg.colorScheme === 'dark') document.documentElement.classList.add('dk'); }
 
 /* ----- Telefon imzosi: yuz/barmoqni telefonning özi tekşiradi, PIN faqat zaxira ----- */
 const bio = tg && tg.BiometricManager && (!tg.isVersionAtLeast || tg.isVersionAtLeast('7.2')) ? tg.BiometricManager : null;
@@ -212,7 +226,7 @@ async function orqadanYukla(yangi) {
     kelgan = { n: n, d: d, yangi: yangi };
     if (!band) kelganQoy(); // amal ketayotgan bölsa, tugagaç qöyiladi
   } catch (x) {
-    if (n !== navbat) return;
+    if (n !== navbat || bolim === 'montaj') return;
     orqada = false;
     if (x.server) { ekranOchir(); D = null; xatoEkran(x.message); } else { tarmoq = true; holatYoz(); }
   }
@@ -253,18 +267,21 @@ function tablar() {
   return t;
 }
 function chiz(joyida) {
+  if (bolim === 'montaj') return M ? mChiz(joyida) : undefined;
   const y = window.scrollY, t = tablar();
   nav.hidden = t.length < 2;
   nav.innerHTML = t.map(x => '<button data-a="tab" data-t="' + x[0] + '"' + (x[0] === tab ? ' aria-current="page"' : '') + '>' + x[1] + (x[2] ? '<span class="bd">' + x[2] + '</span>' : '') + '</button>').join('');
   const xb = xabar ? '<div class="msg ' + (xabar.ok ? 'ok' : 'bad') + '" role="status">' + esc(xabar.t) + '</div>' : '';
-  app.innerHTML = '<button class="mu" id="hl" data-a="yangila" style="display:block;margin:0 0 2px auto;padding:8px 4px;background:none;border:0;font-size:13px">' + holatMatni() + '</button>' + xb + (!D.men.uch && !D.men.boshqaruvchi && !D.men.korish ? kirish() : { hisobot: hisobot, qabul: qabul, tasdiq: tasdiq, muammo: muammo, hammasi: hammasi, odamlar: odamlar }[tab]());
+  app.innerHTML = '<div class="row" style="margin-bottom:2px"><div>' + (D.men.mrol ? '<button class="sw" data-m="montaj">🏗 Montaj</button>' : '') + '</div><button class="hl" id="hl" data-a="yangila">' + holatMatni() + '</button></div>' + xb + (!D.men.uch && !D.men.boshqaruvchi && !D.men.korish ? kirish() : { hisobot: hisobot, qabul: qabul, tasdiq: tasdiq, muammo: muammo, hammasi: hammasi, odamlar: odamlar }[tab]());
   window.scrollTo(0, joyida ? y : 0);
 }
 function ayt(t, ok) { xabar = { t: t, ok: ok }; if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred(ok ? 'success' : 'error'); }
 
+let sexTanla = false;
 function kirish() {
   if (D.men.kut) return '<h1>Ruxsat kutilyapti</h1><div class="card pad"><p>Sörovingiz boşqaruvçiga bordi. Ruxsat bergaç, şu yerda uçastkangiz oçiladi.</p><div style="height:12px"></div><button class="pr" data-a="yangila">Tekşiriş</button></div>';
   if (D.men.rad) return '<h1>Ruxsat yöq</h1><div class="card pad"><p>Boşqaruvçi appga ruxsat bermagan. Bu xato bölsa, unga murojaat qiling.</p></div>';
+  if (D.men.montajBor && !sexTanla) return '<h1>Salom, ' + esc(D.men.ism) + '</h1><p class="mu" style="margin:0 4px 12px">Qaysi bölimdansiz?</p><div class="card pad">' + (D.men.faqatM ? '' : '<button class="pr" data-a="sextanla">🏭 Işlab çiqariş</button><div style="height:10px"></div>') + '<button class="pr" data-m="montaj">🏗 Montaj</button></div>';
   return '<h1>Salom, ' + esc(D.men.ism) + '</h1><p class="mu" style="margin:0 4px 12px">Qaysi uçastka brigadirisiz?</p><div class="card pad"><div class="ch">' + D.uchastkalar.map(u => '<button data-a="royxat" data-k="' + u.k + '">' + esc(u.nom) + '</button>').join('') + '</div><button class="lk" style="margin-top:14px" data-a="royxat" data-k="korish">Brigadir emasman, faqat köraman</button></div>';
 }
 function stepper(a, id, n, max, nom) {
@@ -412,6 +429,7 @@ document.addEventListener('click', async e => {
   if (a === 'havola') { e.preventDefault(); if (tg && tg.openTelegramLink && /^https:\/\/t\.me\//.test(b.href)) tg.openTelegramLink(b.href); else window.open(b.href); return; }
   try {
     if (['son', 'brak', 'qson', 'fson'].indexOf(a) >= 0) { const i = b.parentNode.querySelector('input'); qoy(a, id, butun(i.value) + Number(b.dataset.q), Number(i.dataset.max)); if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); return chiz(true); }
+    if (a === 'sextanla') { sexTanla = true; return chiz(); }
     if (a === 'tab') { tab = b.dataset.t; xabar = null; kun = null; return chiz(); }
     if (a === 'qoralama') { D.qoralama.q.forEach(x => { son[x[0]] = Object.assign({ brak: 0 }, son[x[0]], { n: x[1] }); }); D.qoralama = null; qoralamaSaqla(); ayt('Sonlar qöyildi. Tekşirib, hisobotni yoping.', true); return chiz(); }
     if (a === 'brakoch') { son[id] = son[id] || { n: 0, brak: 0 }; son[id].och = true; return chiz(true); }
@@ -456,10 +474,333 @@ document.addEventListener('change', async e => {
 function xatoEkran(t) { app.innerHTML = '<div class="msg bad" role="alert">' + esc(t) + '</div><button class="pr" id="qayta">Qayta urinib köriş</button>'; document.getElementById('qayta').onclick = boshla; }
 function boshla() { bioOch(); app.innerHTML = '<p class="mu" style="padding:40px 0;text-align:center">Yuklanmoqda…</p>'; yukla(false).catch(x => xatoEkran(x.message)); }
 function och() {
+  if (bolim === 'montaj' && API) return mOch();
   const d = ekranOl();
   if (!d || !API) return boshla();
   bioOch(); qabulQil(d); chiz(); orqadanYukla(false);
 }
+/* ================= MONTAJ: öz maʼlumoti, sex ekraniga boğliq emas ================= */
+let M = null, mo = '', mtab = 'umumiy', mq = '', mf = 'hammasi', moch = '', mnav = 0, morq = false, mnet = false, mfr = {}, mkut = false;
+let mplan = '', mzoom = 1, mtah = null, mnuq = '';
+const mrasm = {}, mplanR = {};
+const MRANG = { orn: 'var(--v1)', tayyor: 'var(--v2)', joysiz: 'var(--v3)', xitoy: 'var(--v4)', nomalum: 'var(--v5)' };
+const MNOM = { orn: 'Örnatildi', tayyor: 'Örnatiş mumkin', joysiz: 'Joy tayyor emas', xitoy: 'Xitoydan kutilmoqda', nomalum: 'Sababi yozilmagan' };
+const mls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* mumkin emas */ } return null; };
+const msana = k => sana(k) + '.' + new Date(k * 864e5).getUTCFullYear();
+const mfoiz = (a, b) => b ? Math.floor(a / b * 100) : 0;
+const mboss = () => ['egasi', 'kurator', 'boshliq'].indexOf(M.men.rol) >= 0, mtas = () => M.men.rol === 'egasi' || M.men.rol === 'kurator', myoza = () => M.men.rol && M.men.rol !== 'korish';
+const mobj = () => (M.ob || []).filter(x => x.id === mo)[0];
+const mrang = x => x.tos === 'Bekor qilingan' ? 'bekor' : !x.qol ? 'orn' : x.tos === 'Joy tayyor emas' ? 'joysiz' : x.tos === 'Xitoydan kutilmoqda' ? 'xitoy' : /yozilmagan/i.test(x.tos) ? 'nomalum' : 'tayyor';
+const mbel = r => '<i class="dot" style="background:' + (MRANG[r] || 'var(--ln)') + '"></i>';
+const mbtn = (m, t, o) => '<button data-m="' + m + '"' + Object.keys(o || {}).map(k => k === 'on' ? ' aria-pressed="' + !!o.on + '"' : k === 'cls' ? ' class="' + o.cls + '"' : ' data-' + k + '="' + esc(o[k]) + '"').join('') + '>' + t + '</button>';
+
+function mQabul(d) { M = d; mo = d.o || ''; mnet = false; mls('usta_montaj', JSON.stringify({ kim: men(), kun: d.bugun, d: d })); }
+function mEski() { try { const x = JSON.parse(mls('usta_montaj') || 'null'); return x && x.kim && x.kim === men() && x.kun === Math.floor((Date.now() + 18e6) / 864e5) && x.d.men.rol ? x.d : null; } catch (e) { return null; } }
+function mOch() {
+  bolim = 'montaj'; mls('usta_bolim', 'montaj'); bioOch();
+  const d = mEski();
+  if (d) { mQabul(d); mChiz(); return mYangila(false); }
+  nav.hidden = true; app.innerHTML = '<p class="mu" style="padding:40px 0;text-align:center">Yuklanmoqda…</p>';
+  return mYangila(false, true);
+}
+async function mYangila(yangi, boshi) {
+  const n = ++mnav; morq = true; mSoatYoz();
+  try {
+    const d = await sorov('m_bosh', { o: mo, yangi: yangi ? 1 : 0 });
+    if (n !== mnav || bolim !== 'montaj') return;
+    mQabul(d); morq = false;
+    const e = document.activeElement;
+    if (!boshi && (mtah || band || (e && /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) && app.contains(e)))) { mkut = true; mSoatYoz(); } else mChiz(!boshi);
+    if (!yangi && d.eski) mYangila(true);
+  } catch (x) {
+    if (n !== mnav || bolim !== 'montaj') return;
+    morq = false;
+    if (x.server || !M) { mls('usta_montaj', null); M = null; mXato(x.message); } else { mnet = true; mSoatYoz(); }
+  }
+}
+document.addEventListener('focusout', () => setTimeout(() => { if (mkut && bolim === 'montaj' && !band && !mtah && !app.contains(document.activeElement)) { mkut = false; mChiz(true); } }, 150));
+function mXato(t) { nav.hidden = true; app.innerHTML = '<div class="msg bad" role="alert">' + esc(t) + '</div>' + mbtn('qayta', 'Qayta urinib köriş', { cls: 'pr' }) + '<div style="height:8px"></div>' + mbtn('sex', 'Işlab çiqariş bölimiga', { cls: 'lk' }); }
+function mSoat() { if (!M || !M.vaqt) return ''; const t = new Date(M.vaqt + 18e6), v = ('0' + t.getUTCHours()).slice(-2) + ':' + ('0' + t.getUTCMinutes()).slice(-2) + ' holatiga'; return mnet ? v + ' · yangilanmadi, bosing ↻' : morq ? v + ' · yangilanmoqda…' : v + ' ↻'; }
+function mSoatYoz() { const e = document.getElementById('mhl'); if (e) e.textContent = mSoat(); }
+
+function mtablar() {
+  const t = [['umumiy', 'Umumiy', 0], ['ishlar', 'Işlar', 0], ['plan', 'Plan', 0], ['muammo', 'Muammo', M.kam.length]];
+  if (mboss()) t.push(['boshqaruv', 'Boşqaruv', mtas() ? M.kutmoqda.length + (M.odam || []).filter(x => x.holat === 'kut').length : 0]);
+  return t;
+}
+function mChiz(joyida) {
+  const y = window.scrollY, xb = xabar ? '<div class="msg ' + (xabar.ok ? 'ok' : 'bad') + '" role="status">' + esc(xabar.t) + '</div>' : '';
+  const bosh = '<div class="row" style="margin-bottom:2px"><div>' + (M.men.sex ? mbtn('sex', '← Sex', { cls: 'sw' }) : '') + '</div>' + mbtn('yangila', '', { cls: 'hl' }).replace('<button', '<button id="mhl"') + '</div>';
+  if (!M.men.rol) { nav.hidden = true; app.innerHTML = bosh + xb + mKirish(); return mSoatYoz(); }
+  const t = mtablar();
+  if (!t.some(x => x[0] === mtab)) mtab = 'umumiy';
+  nav.hidden = false;
+  nav.innerHTML = t.map(x => '<button data-m="tab" data-t="' + x[0] + '"' + (x[0] === mtab ? ' aria-current="page"' : '') + '>' + x[1] + (x[2] ? '<span class="bd">' + x[2] + '</span>' : '') + '</button>').join('');
+  app.innerHTML = bosh + xb + mQor() + ({ umumiy: mUmumiy, ishlar: mIshlar, plan: mPlan, muammo: mMuammo, boshqaruv: mBoshqaruv }[mtab])();
+  mSoatYoz();
+  window.scrollTo(0, joyida ? y : 0);
+  mRasmYukla();
+}
+function mKirish() {
+  if (M.men.kut) return '<h1>Ruxsat kutilyapti</h1><div class="card pad"><p>Sörovingiz montaj kuratoriga bordi.</p><div style="height:12px"></div>' + mbtn('qayta', 'Tekşiriş', { cls: 'pr' }) + '</div>';
+  if (M.men.rad) return '<h1>Ruxsat yöq</h1><div class="card pad"><p>Kurator ruxsat bermagan. Bu xato bölsa, unga murojaat qiling.</p></div>';
+  return '<h1>Montaj bölimi</h1><div class="card pad"><p>Kirişga kurator ruxsat beradi. Kim ekaningizni u belgilaydi.</p><div style="height:12px"></div>' + mbtn('royxat', 'Ruxsat söraş', { cls: 'pr' }) + '</div>';
+}
+function mQor() {
+  const q = M.qor;
+  if (!q) return '';
+  return '<div class="msg"><b>Tugallanmagan yozuv</b>\n' + esc((q.p ? '№' + q.p + ' ' : '') + (q.t || q.joy)) + ': Usta çatida ' + (q.r ? (q.tur === 'orn' && !q.v ? 'dumaloq video' : '«Yuboriş» ni bosişingiz') : 'rasm') + ' kutilyapti.<div class="two" style="margin-bottom:0">' + mbtn('chat', 'Usta çati', { cls: 'pr' }) + mbtn('bekor', 'Bekor qiliş') + '</div></div>';
+}
+
+/* ----- Umumiy ekran: foiz va grafiklar ----- */
+function mHalqa(f, m) { const c = 2 * Math.PI * 42; return '<svg viewBox="0 0 100 100" width="104" height="104" role="img" aria-label="' + m + ' ' + f + '%"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--soft)" stroke-width="10"/>' + (f ? '<circle cx="50" cy="50" r="42" fill="none" stroke="var(--v1)" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + (c * f / 100) + ' ' + c + '" transform="rotate(-90 50 50)"/>' : '') + '<text x="50" y="57" text-anchor="middle" font-size="22" font-weight="700" fill="var(--tx)">' + f + '%</text></svg>'; }
+function mChiziq(x, afsona) {
+  const k = ['orn', 'tayyor', 'joysiz', 'xitoy', 'nomalum'].filter(y => x[y] > 0);
+  return '<div class="sb" role="img" aria-label="' + k.map(y => MNOM[y] + ' ' + x[y]).join(', ') + '">' + k.map(y => '<span title="' + MNOM[y] + ': ' + x[y] + '" style="flex:' + x[y] + ';background:' + MRANG[y] + '"></span>').join('') + '</div>' +
+    (afsona ? '<div class="af">' + k.map(y => '<div>' + mbel(y) + MNOM[y] + ' <b>' + x[y] + '</b></div>').join('') + '</div>' : '');
+}
+function mTile(n, t, q) { return '<div class="tl' + (q || '') + '"><b>' + n + '</b><span>' + t + '</span></div>'; }
+function mKunlik(kun) {
+  const q = []; for (let k = M.bugun - 13; k <= M.bugun; k++) q.push([k, kun[k] || 0]);
+  const m = Math.max(1, ...q.map(x => x[1])), jami = q.reduce((a, x) => a + x[1], 0);
+  if (!jami) return '<div class="card pad"><p class="nm">Oxirgi 14 kun</p><p class="mu" style="margin-top:4px">Hali tasdiqlangan montaj yöq. Birinçi hisobotdan keyin grafik çiqadi.</p></div>';
+  return '<div class="card pad"><p class="nm">Oxirgi 14 kunda örnatilgani: ' + jami + ' ta</p><div class="kb">' + q.map((x, i) => '<div title="' + sana(x[0]) + ': ' + x[1] + ' ta"><em>' + (x[1] || '') + '</em><u style="height:' + (x[1] ? Math.max(4, Math.round(x[1] / m * 84)) : 1) + 'px"' + (x[1] ? '' : ' class="nol"') + '></u><s>' + (i % 3 === 1 ? sana(x[0]) : '') + '</s></div>').join('') + '</div></div>';
+}
+function mBashorat(x, kun, o) {
+  let s = 0, d = 0; for (let k = M.bugun - 13; k <= M.bugun; k++) { s += kun[k] || 0; if (kun[k]) d++; }
+  if (!x.qol) return '';
+  const t = s / 14, k = s ? Math.ceil(x.qol / t) : 0;
+  return '<p class="mu" style="margin-top:8px">' + (d > 2 ? 'Şu tezlikda (kuniga ortaça ' + (Math.round(t * 10) / 10) + ' ta) qolgan ' + x.qol + ' ta taxminan <b>' + msana(M.bugun + k) + '</b> da tugaydi.' + (o && o.muddat !== null && M.bugun + k > o.muddat ? ' <span class="red">⚠ Muddatdan ' + (M.bugun + k - o.muddat) + ' kun keç.</span>' : '') : 'Tugaş sanasi kamida 3 kunlik tasdiqlangan montajdan keyin hisoblanadi.') + '</p>';
+}
+function mMuddat(o) { return o.muddat === null ? '<span class="amb">muddat qöyilmagan</span>' : 'muddat ' + sana(o.muddat) + (o.muddat < M.bugun ? ' · <span class="red">⚠ ' + (M.bugun - o.muddat) + ' kun ötdi</span>' : ' · ' + (o.muddat - M.bugun) + ' kun qoldi'); }
+function mSexKarta() {
+  const s = M.sex;
+  if (!s) return '';
+  const m = Math.max(1, ...s.uch.map(x => x.navbat));
+  return '<h2>Sex (işlab çiqariş)</h2><div class="card pad"><div class="tls">' + mTile(s.plan ? mfoiz(s.fakt, s.plan) + '%' : '—', s.plan ? 'bugungi plan: ' + s.fakt + '/' + s.plan : 'bugunga plan yöq') + mTile(s.ochiq, 'oçiq buyurtma') + mTile(s.kechikkan, 'keçikkan', s.kechikkan ? ' yom' : '') + mTile(mfoiz(s.tayyor, s.dona) + '%', 'oçiq işlar tayyorligi') + '</div><p class="mu" style="margin:14px 0 6px">Uçastkalarda navbat kutayotgan dona</p>' +
+    s.uch.map(x => '<div class="hb"><span>' + esc(x.nom) + '</span><div><u style="width:' + (x.navbat / m * 100) + '%"></u></div><b>' + x.navbat + '</b></div>').join('') + '</div>';
+}
+function mUmumiy() {
+  const ob = M.ob.filter(x => x.faol), o = mobj(), jam = { jami: 0, orn: 0, tayyor: 0, joysiz: 0, xitoy: 0, nomalum: 0, qol: 0, poz: 0, tugadi: 0 }, kun = {};
+  ob.forEach(x => { Object.keys(jam).forEach(k => { jam[k] += x.x[k]; }); Object.keys(M.kun[x.id] || {}).forEach(k => { kun[k] = (kun[k] || 0) + M.kun[x.id][k]; }); });
+  if (!ob.length && !o) return mSexKarta() + '<h1>Montaj</h1><div class="card pad"><p class="mu">Hali obyekt yöq.' + (mtas() ? ' «Boşqaruv» da qöşing.' : '') + '</p></div>';
+  const kech = ob.filter(x => x.muddat !== null && x.muddat < M.bugun && x.x.qol).length;
+  let h = '<h1>Montaj' + (ob.length > 1 ? ': hamma obyektlar' : '') + '</h1><div class="card pad"><div class="row"><div>' + mHalqa(mfoiz(jam.orn, jam.jami), 'Örnatildi') + '</div><div style="flex:2"><p class="nm">' + jam.orn + ' / ' + jam.jami + ' dona örnatildi</p><p class="mu">Pozitsiya: ' + jam.tugadi + '/' + jam.poz + ' tugagan<br>Qoldi ' + jam.qol + ' ta · ' + ob.length + ' obyekt' + (kech ? ' · <span class="red">⚠ ' + kech + ' tasi keçikkan</span>' : '') + '</p></div></div><div style="height:12px"></div>' + mChiziq(jam, true) + (ob.length === 1 ? mBashorat(jam, kun, ob[0]) : '') + '</div>' + mKunlik(kun);
+  if (ob.length > 1) h += '<h2>Obyektlar</h2><div class="card">' + ob.map(x => '<div class="it" data-m="ob" data-id="' + x.id + '"><div class="row"><div><p class="nm">' + esc(x.nom) + (x.id === mo ? ' ·' : '') + '</p><p class="mu">' + x.x.orn + '/' + x.x.jami + ' · ' + mMuddat(x) + '</p></div><b>' + mfoiz(x.x.orn, x.x.jami) + '%</b></div>' + mChiziq(x.x) + '</div>').join('') + '</div>';
+  if (o) h += '<h2>' + esc(o.nom) + '</h2><div class="card pad"><p class="mu">' + (o.manzil ? esc(o.manzil) + ' · ' : '') + mMuddat(o) + (o.faol ? '' : ' · yopilgan') + '</p><div class="tls" style="margin-top:12px">' + mTile(o.x.tugadi + '/' + o.x.poz, 'joy tugagan') + mTile(o.x.tayyor, 'hozir örnatiş mumkin') + mTile(o.x.joysiz, 'joyi tayyor emas', o.x.joysiz ? ' yom' : '') + mTile(o.x.xitoy, 'Xitoydan kutilmoqda') + '</div>' + (ob.length > 1 ? mBashorat(o.x, M.kun[o.id] || {}, o) : '') +
+    '<p class="mu" style="margin:16px 0 4px">Turlari böyiça</p>' + M.turJami.map(x => '<div style="padding:8px 0"><div class="row"><div>' + esc(x.tur) + '</div><span class="mu">' + x.orn + '/' + x.jami + ' · <b style="color:var(--tx)">' + mfoiz(x.orn, x.jami) + '%</b></span></div>' + mChiziq(x) + '</div>').join('') +
+    '<div class="two" style="margin-bottom:0">' + mbtn('pdf', '📄 PDF hisobot', { v: 'holat' }) + mbtn('pdf', '⛔ Joylar PDF', { v: 'joy' }) + '</div></div>';
+  return h + mSexKarta();
+}
+
+/* ----- Işlar ----- */
+function mTanla() { const f = M.ob.filter(x => x.faol || x.id === mo); return f.length < 2 ? '' : '<select data-mi="ob" aria-label="Obyekt" style="margin-bottom:10px">' + f.map(x => '<option value="' + x.id + '"' + (x.id === mo ? ' selected' : '') + '>' + esc(x.nom) + '</option>').join('') + '</select>'; }
+function mHolat(x) { const r = mrang(x); return mbel(r) + (r === 'bekor' ? 'Bekor qilingan' : r === 'orn' ? 'Örnatildi' : x.orn ? 'Qisman · ' + MNOM[r] : MNOM[r]) + (r === 'xitoy' && x.sana !== null ? ' · ' + sana(x.sana) + (x.sana < M.bugun ? ' <span class="red">⚠ sanasi ötgan</span>' : '') : ''); }
+function mKarta(x) {
+  const p = x.p, r = mrang(x), f = mfr[p] = mfr[p] || { n: x.qol === 1 ? 1 : 0, tos: x.tos, sana: x.sana === null ? '' : sana(x.sana) + '.' + new Date(x.sana * 864e5).getUTCFullYear(), yet: x.yet === null ? '' : x.yet, izoh: '', kam: '' };
+  let h = '<div class="brk">';
+  if (myoza() && r !== 'bekor' && mobj().faol) {
+    if (x.qol) h += '<div class="row"><div><p>Bugun örnatildi</p><p class="mu">qolgani ' + x.qol + (x.tur === 'LED lenta (metr)' ? ' metr' : ' ta') + '</p></div>' + mStep('n', p, f.n, x.qol) + '</div><div style="height:10px"></div>' + mbtn('orn', '📷 ' + (/LED|Galogen/.test(x.tur) ? 'Rasm yuboriş' : 'Rasm va video yuboriş'), { id: p, cls: 'pr' });
+    h += '<div class="two">' + (x.qol ? mbtn('joy', '⛔ Joy tayyor emas', { id: p }) : '') + mbtn('kamoch', '⚠️ Muammo', { id: p, on: !!f.kamoch }) + '</div>';
+    if (f.kamoch) h += '<label style="margin-top:0">Nima muammo?</label><div class="ch">' + M.kamTur.map(k => mbtn('kamtur', esc(k), { id: p, v: k, on: f.kam === k })).join('') + '</div><label>Izoh</label><input class="t" data-mi="izoh" data-id="' + esc(p) + '" maxlength="300" value="' + esc(f.izoh) + '" placeholder="masalan: 2 ta oyna singan"><div style="height:10px"></div>' + mbtn('kam', 'Davom etiş', { id: p, cls: 'pr' });
+  }
+  if (mboss() && r !== 'orn') h += '<label>Holati (boşqaruv)</label><div class="ch">' + M.tosiqlar.map(k => mbtn('tos', esc(k), { id: p, v: k, on: f.tos === k })).join('') + '</div>' + (f.tos === 'Xitoydan kutilmoqda' ? '<label>Keliş sanasi</label><input class="t" data-mi="sana" data-id="' + esc(p) + '" inputmode="numeric" value="' + esc(f.sana) + '" placeholder="28.12.2026">' : '') + '<label>Obyektga yetib kelgani, jami ' + x.jami + ' tadan</label><input class="t" data-mi="yet" data-id="' + esc(p) + '" inputmode="numeric" value="' + esc(f.yet) + '"><div style="height:10px"></div>' + mbtn('poz', 'Saqlaş', { id: p, cls: 'pr' });
+  return h + '</div>';
+}
+function mStep(a, id, n, max) { return '<div class="st' + (n ? ' on' : '') + '">' + mbtn('q', '−', { a: a, id: id, q: -1, max: max }) + '<input inputmode="numeric" pattern="[0-9]*" data-mi="' + a + '" data-id="' + esc(id) + '" data-max="' + max + '" value="' + n + '" aria-label="soni">' + mbtn('q', '+', { a: a, id: id, q: 1, max: max }) + '</div>'; }
+function mQator(x) {
+  const r = (mrasm[mo] || {})[x.p];
+  return '<div class="it"><div class="row" data-m="och" data-id="' + esc(x.p) + '" style="cursor:pointer"><div class="mt">' + (r ? '<img alt="" src="data:image/jpeg;base64,' + r + '">' : '') + '</div><div><p class="nm">№' + esc(x.p) + ' ' + esc(x.t) + '</p><p class="mu">' + (x.ol ? esc(x.ol) + ' · ' : '') + mHolat(x) + '</p></div><b>' + x.orn + '/' + x.jami + '</b></div>' + (moch === x.p ? mKarta(x) : '') + '</div>';
+}
+const MFIL = { hammasi: ['Hammasi', () => true], tayyor: ['Örnatiş mumkin', x => mrang(x) === 'tayyor'], joysiz: ['Joy tayyor emas', x => mrang(x) === 'joysiz'], xitoy: ['Xitoydan', x => mrang(x) === 'xitoy'], nomalum: ['Sababi yöq', x => mrang(x) === 'nomalum'], orn: ['Tugadi', x => mrang(x) === 'orn'] };
+function mRoyxat() {
+  const q = mq.trim().toLowerCase(), t = M.pz.filter(MFIL[mf][1]).filter(x => !q || ('№' + x.p + ' ' + x.t + ' ' + x.ol + ' ' + x.joy + ' ' + x.tur).toLowerCase().indexOf(q) >= 0), g = {};
+  t.forEach(x => { (g[x.joy] = g[x.joy] || []).push(x); });
+  return Object.keys(g).map(j => '<h2>📍 ' + esc(j || 'Joyi yozilmagan') + '</h2><div class="card">' + g[j].map(mQator).join('') + '</div>').join('') || '<div class="card pad"><p class="mu">Bunday pozitsiya yöq.</p></div>';
+}
+function mIshlar() {
+  if (!mobj()) return '<h1>Işlar</h1><div class="card pad"><p class="mu">Obyekt yöq.</p></div>';
+  return '<h1>' + esc(mobj().nom) + '</h1>' + mTanla() + '<input class="t" type="search" data-mi="izla" value="' + esc(mq) + '" placeholder="№, nomi yoki joyi böyiça qidiriş" style="background:var(--card);margin:6px 0 10px"><div class="ch sk">' + Object.keys(MFIL).map(k => { const n = M.pz.filter(MFIL[k][1]).length; return n || k === 'hammasi' ? mbtn('fil', MFIL[k][0] + ' ' + n, { v: k, on: mf === k }) : ''; }).join('') + '</div><div id="mr">' + mRoyxat() + '</div>';
+}
+
+/* ----- Plan: rasm ustida rangli nuqtalar ----- */
+function mPlan() {
+  const o = mobj();
+  if (!o) return '<h1>Plan</h1><div class="card pad"><p class="mu">Obyekt yöq.</p></div>';
+  const pl = M.planlar.plan;
+  if (!pl.some(x => x.id === mplan)) { mplan = (pl[0] || {}).id || ''; mtah = null; }
+  let h = '<h1>' + esc(o.nom) + ': plan</h1>' + mTanla();
+  if (pl.length) {
+    const x = pl.filter(y => y.id === mplan)[0], r = mplanR[mplan], N = mtah || M.planlar.nuqta.filter(n => n[0] === mplan).map(n => [n[1], n[2], n[3]]), P = {};
+    M.pz.forEach(y => { P[y.p] = y; });
+    h += '<div class="ch sk">' + pl.map(y => mbtn('plan', esc(y.nom), { id: y.id, on: y.id === mplan })).join('') + '</div>' +
+      '<div class="card" style="padding:8px"><div class="row" style="margin-bottom:8px"><div class="mu">' + (mtah ? 'Planda joyini bosing. Nuqtani bossangiz, öçadi.' : N.length ? N.length + ' ta nuqta. Bosib köring.' : 'Hali nuqta qöyilmagan.') + '</div><div style="flex:none">' + mbtn('zoom', '−', { q: -1 }) + ' ' + mbtn('zoom', '+', { q: 1 }) + '</div></div>' +
+      '<div class="pw" id="pw"><div class="pi" id="pi" style="width:' + mzoom * 100 + '%;aspect-ratio:' + x.w + '/' + x.h + '">' + (r ? '<img alt="' + esc(x.nom) + ' plani" src="data:image/jpeg;base64,' + r + '">' : '<p class="mu" style="padding:30px;text-align:center">Plan yuklanmoqda…</p>') +
+      N.map((n, i) => P[n[0]] ? '<button class="nq' + (n[0] === moch && !mtah ? ' tn' : '') + '" data-m="nuq" data-id="' + esc(n[0]) + '" data-i="' + i + '" style="left:' + n[1] + '%;top:' + n[2] + '%;background:' + (MRANG[mrang(P[n[0]])] || '#888') + '" aria-label="№' + esc(n[0]) + ', ' + (MNOM[mrang(P[n[0]])] || 'Bekor') + '">' + esc(n[0]) + '</button>' : '').join('') + '</div></div>' +
+      '<div class="af">' + ['orn', 'tayyor', 'joysiz', 'xitoy', 'nomalum'].map(y => '<div>' + mbel(y) + MNOM[y] + '</div>').join('') + '</div></div>';
+    if (mtah) {
+      const son = {}; mtah.forEach(n => { son[n[0]] = (son[n[0]] || 0) + 1; });
+      M.planlar.nuqta.filter(n => n[0] !== mplan).forEach(n => { son[n[1]] = (son[n[1]] || 0) + 1; });
+      h += '<div class="card pad"><label style="margin-top:0">Qaysi pozitsiyani qöyamiz?</label><select data-mi="nuq"><option value="">Tanlang</option>' + M.pz.filter(y => mrang(y) !== 'bekor').map(y => '<option value="' + esc(y.p) + '"' + (y.p === mnuq ? ' selected' : '') + '>' + (son[y.p] ? '✓ ' : '') + '№' + esc(y.p) + ' ' + esc(y.t) + ' ' + esc(y.ol) + ' — ' + esc(y.joy) + ' (' + (son[y.p] || 0) + '/' + y.jami + ')</option>').join('') + '</select><div class="two" style="margin-bottom:0">' + mbtn('nsaqla', 'Saqlaş (' + mtah.length + ')', { cls: 'pr' }) + mbtn('nbekor', 'Bekor') + '</div></div>';
+    } else {
+      const t = moch && P[moch] && N.some(n => n[0] === moch) ? P[moch] : null;
+      if (t) h += '<div class="card">' + mQator(t).replace('<p class="mu">', '<p class="mu">📍 ' + esc(t.joy) + '<br>') + '</div>';
+      if (mboss()) h += '<div class="two">' + mbtn('ntah', '📍 Nuqta qöyiş', { cls: 'pr' }) + mbtn('planochir', 'Planni öçiriş', { id: mplan }) + '</div>';
+    }
+  } else h += '<div class="card pad"><p class="mu">Bu obyektga plan yuklanmagan.' + (mboss() ? '' : ' Uni kurator yoki montaj boşliği qöşadi.') + '</p></div>';
+  if (mboss() && !mtah && o.faol) h += '<div class="card pad"><p class="nm">Yangi qavat plani</p><label>Nomi</label><input class="t" data-mi="plnom" maxlength="40" value="' + esc(mfr.plnom || '') + '" placeholder="masalan: Villa, 1-qavat"><label>Rasmi (skrinşot yoki foto)</label><input class="t" type="file" accept="image/*" data-mi="plrasm">' + (mfr.plrasm ? '<img class="th" alt="Tanlangan plan" src="' + mfr.plrasm.d + '">' : '') + '<div style="height:10px"></div>' + mbtn('planqosh', 'Planni yuklaş', { cls: 'pr' }) + '</div>';
+  return h;
+}
+
+/* ----- Muammo ----- */
+function mMuammo() {
+  if (!mobj()) return '<h1>Muammolar</h1><div class="card pad"><p class="mu">Obyekt yöq.</p></div>';
+  const joy = M.pz.filter(x => x.qol).map(x => x.joy).filter((x, i, a) => x && a.indexOf(x) === i).sort();
+  return '<h1>' + esc(mobj().nom) + ': muammolar</h1>' + mTanla() + '<div class="card">' + (M.kam.map(x => '<div class="it"><p class="nm">' + (x.kam === 'Joy tayyor emas' ? '⛔ ' : '⚠️ ') + esc(x.kam) + '</p><p class="mu">' + (x.p ? '№' + esc(x.p) + ' ' + esc(x.t) + ' · ' : '') + '📍 ' + esc(x.joy) + '</p>' + (x.izoh ? '<p>' + esc(x.izoh) + '</p>' : '') + '<p class="mu">' + (x.kun === null ? '' : sana(x.kun) + ' ' + esc(x.vaqt) + ' · ') + esc(x.kim) + (x.kun !== null && x.kun < M.bugun ? ' · <span class="red">' + (M.bugun - x.kun) + ' kundan beri</span>' : '') + '</p>' + (mboss() ? '<div style="height:8px"></div>' + mbtn('kamyop', x.kam === 'Joy tayyor emas' ? 'Joy tayyor böldi' : 'Hal böldi', { id: x.k }) : '') + '</div>').join('') || '<div class="it mu">Oçiq muammo yöq.</div>') + '</div>' +
+    (myoza() && mobj().faol ? '<h2>Butun joy tayyor emas</h2><div class="card pad"><p class="mu">Montaj qilib bölmasa, rasmga oling: sana va vaqti dalil bölib qoladi.</p><label>Joyi</label><select data-mi="joy"><option value="">Tanlang</option>' + joy.map(x => '<option' + (mfr.joy === x ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '</select><label>Nima tayyor emas</label><input class="t" data-mi="joyizoh" maxlength="300" value="' + esc(mfr.joyizoh || '') + '" placeholder="masalan: şift böyalmagan"><div style="height:10px"></div>' + mbtn('joybut', '📷 Rasm yuboriş', { cls: 'pr' }) + '</div><p class="mu" style="margin:0 4px">Bitta pozitsiya böyiça muammoni «Işlar» da, öşa pozitsiyani oçib yozing.</p>' : '');
+}
+
+/* ----- Boşqaruv ----- */
+function mBoshqaruv() {
+  const o = mobj(), tur = mfr.tur || '';
+  let h = '<h1>Boşqaruv</h1>';
+  if (M.kutmoqda.length) h += '<h2>' + (mtas() ? 'Tasdiq kutyapti' : 'Kurator tasdiğini kutyapti') + '</h2><div class="card">' + M.kutmoqda.map(x => '<div class="it"><p class="nm">№' + esc(x.p) + ' ' + esc(x.t) + ' ' + esc(x.ol) + ': +' + x.n + '</p><p class="mu">' + esc(x.on) + ' · 📍 ' + esc(x.joy) + '</p><p class="mu">👤 ' + esc(x.ism) + ' · 📷 ' + x.r + (x.v ? ' · 🎥' : '') + ' — rasm va video Usta çatida</p>' + (x.izoh ? '<p>' + esc(x.izoh) + '</p>' : '') + (mtas() ? '<div class="two" style="margin-bottom:0">' + mbtn('tasdiq', 'Tasdiqlaş', { id: x.k, v: 1, cls: 'pr' }) + mbtn('tasdiq', 'Qaytariş', { id: x.k, v: 0 }) + '</div>' : '') + '</div>').join('') + '</div>';
+  if (mtas()) {
+    const R = { montajchi: 'Montajçi', boshliq: 'Montaj boşliği', korish: 'Faqat köradi' }; if (M.men.rol === 'egasi') R.kurator = 'Kurator';
+    h += '<h2>Odamlar</h2><div class="card">' + (M.odam.map(x => '<div class="it"><p class="nm">' + esc(x.ism) + (x.user ? ' <span class="mu">@' + esc(x.user) + '</span>' : '') + (x.holat === 'kut' ? ' <span class="amb">yangi</span>' : x.holat === 'rad' ? ' <span class="red">ruxsat yöq</span>' : '') + '</p>' + (x.rol === 'kurator' && M.men.rol !== 'egasi' ? '<p class="mu">Kurator</p>' : '<div class="row" style="margin-top:8px"><div><select data-mi="rol" data-id="' + x.id + '" aria-label="Lavozim"><option value="">' + (x.holat === 'kut' ? 'Ruxsat beriş…' : 'Ruxsat yöq') + '</option>' + Object.keys(R).map(k => '<option value="' + k + '"' + (x.holat === 'ok' && x.rol === k ? ' selected' : '') + '>' + R[k] + '</option>').join('') + '</select></div>' + (x.holat !== 'rad' ? mbtn('rad', 'Olib taşlaş', { id: x.id }) : '') + '</div>') + '</div>').join('') || '<div class="it mu">Hali heç kim ruxsat söramagan. Montajçi appda «Montaj» ni tanlaydi.</div>') + '</div>';
+  }
+  if (o) h += '<h2>«' + esc(o.nom) + '» ga pozitsiya qöşiş</h2><div class="card pad"><label style="margin-top:0">Turi</label><div class="ch">' + M.turlar.map(t => mbtn('ptur', esc(t), { v: t, on: tur === t })).join('') + '</div><label>Nomi</label><input class="t" data-mi="ptovar" maxlength="80" value="' + esc(mfr.ptovar || '') + '" placeholder="masalan: Lyustra HALQA"><label>Ölçami</label><input class="t" data-mi="polcham" maxlength="40" value="' + esc(mfr.polcham || '') + '" placeholder="Ø800"><label>Joyi</label><input class="t" data-mi="pjoy" maxlength="80" list="jl" value="' + esc(mfr.pjoy || '') + '" placeholder="1-qavat, zal"><datalist id="jl">' + M.pz.map(x => x.joy).filter((x, i, a) => x && a.indexOf(x) === i).map(x => '<option value="' + esc(x) + '">').join('') + '</datalist><label>Soni' + (tur === 'LED lenta (metr)' ? ', metr' : '') + '</label><input class="t" data-mi="pjami" inputmode="numeric" value="' + esc(mfr.pjami || '') + '"><label>Rasmi (ixtiyoriy)</label><input class="t" type="file" accept="image/*" data-mi="prasm">' + (mfr.prasm ? '<img class="th" alt="Tanlangan rasm" src="' + mfr.prasm.d + '">' : '') + '<div style="height:10px"></div>' + mbtn('pozqosh', 'Qöşiş', { cls: 'pr' }) + '</div>';
+  if (mtas()) {
+    if (o) h += '<h2>«' + esc(o.nom) + '» sozlamasi</h2><div class="card pad"><label style="margin-top:0">Topşiriş muddati</label><div class="row"><div><input class="t" data-mi="muddat" inputmode="numeric" value="' + esc(mfr['md' + o.id] !== undefined ? mfr['md' + o.id] : o.muddat === null ? '' : sana(o.muddat) + '.' + new Date(o.muddat * 864e5).getUTCFullYear()) + '" placeholder="28.02.2027"></div>' + mbtn('muddat', 'Saqlaş') + '</div><div style="height:12px"></div>' + mbtn('obholat', o.faol ? 'Obyektni yopiş' : 'Qayta oçiş', { v: o.faol ? 0 : 1 }) + '</div>';
+    h += '<h2>Yangi obyekt</h2><div class="card pad"><label style="margin-top:0">Nomi</label><input class="t" data-mi="obnom" maxlength="60" value="' + esc(mfr.obnom || '') + '"><label>Manzili</label><input class="t" data-mi="obman" maxlength="120" value="' + esc(mfr.obman || '') + '"><label>Muddati</label><input class="t" data-mi="obmud" inputmode="numeric" value="' + esc(mfr.obmud || '') + '" placeholder="28.02.2027"><div style="height:10px"></div>' + mbtn('obqosh', 'Obyekt qöşiş', { cls: 'pr' }) + '</div>';
+  }
+  return h;
+}
+
+/* ----- Rasmlar: bir marta yuklanadi, telefonda turadi ----- */
+let mryuk = '';
+async function mRasmYukla() {
+  if (!M.men.rol || !mo) return;
+  if ((mtab === 'ishlar' || mtab === 'plan') && !mrasm[mo]) {
+    const k = 'usta_mr_' + mo, x = (() => { try { return JSON.parse(mls(k) || 'null'); } catch (e) { return null; } })(), o = mo, rv = M.rv;
+    if (x) mrasm[mo] = x.r;
+    if (x && x.rv === rv) return mChiz(true);
+    if (mryuk !== o + rv) {
+      mryuk = o + rv;
+      try { const r = await sorov('m_rasm', { o: o }); mrasm[o] = r.r; mls(k, JSON.stringify({ rv: rv, r: r.r })); if (bolim === 'montaj' && mo === o && !mBandmi()) mChiz(true); } catch (e) { mryuk = ''; /* rasmsiz ham işlaydi */ }
+    }
+  }
+  if (mtab === 'plan' && mplan && !mplanR[mplan]) {
+    const id = mplan, k = 'usta_mp_' + id, bor = mls(k);
+    mplanR[id] = bor || '';
+    if (bor) return mChiz(true);
+    try { mplanR[id] = (await sorov('m_plan', { id: id })).d; mls(k, mplanR[id]); if (bolim === 'montaj' && mplan === id && !mBandmi()) mChiz(true); } catch (e) { delete mplanR[id]; }
+  }
+}
+function mBandmi() { const e = document.activeElement; return band || (e && /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) && app.contains(e)); }
+/** Rasmni kiçraytiradi: { d, w, h } */
+function mSiq(fayl, max, belgi) {
+  return new Promise((ok, xato) => {
+    const u = URL.createObjectURL(fayl), im = new Image();
+    im.onload = () => {
+      let m = max, q = .8, d = '', c;
+      for (let i = 0; i < 14; i++) {
+        const k = Math.min(1, m / Math.max(im.width, im.height)); c = document.createElement('canvas');
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+        d = c.toDataURL('image/jpeg', q);
+        if (d.length <= belgi) break;
+        if (q > .45) q -= .12; else { m = Math.round(m * .8); q = .7; }
+      }
+      URL.revokeObjectURL(u); if (d.length > belgi) xato(new Error('Rasm juda katta. Boşqasini tanlang.')); else ok({ d: d, w: c.width, h: c.height });
+    };
+    im.onerror = () => { URL.revokeObjectURL(u); xato(new Error('Rasm oçilmadi. JPG yoki skrinşot yuboring (PDF emas).')); };
+    im.src = u;
+  });
+}
+
+async function mAmal(kalit, a, o, matn) { const r = await amal('m' + kalit, 'm_' + a, Object.assign({ b: 1, mo: mo }, o), matn); if (yangiD) { ++mnav; morq = false; mQabul(yangiD); yangiD = null; } else mYangila(true); return r; }
+function mChat() { const u = 'https://t.me/' + M.bot; if (tg && tg.openTelegramLink) tg.openTelegramLink(u); else window.open(u); }
+document.addEventListener('click', async e => {
+  const i = e.target.closest('#pi');
+  if (mtah && i && !e.target.closest('.nq')) { // planga nuqta qöyiş
+    if (!mnuq) { ayt('Avval pozitsiyani tanlang.', false); return mChiz(true); }
+    const r = i.getBoundingClientRect(), pw = document.getElementById('pw'), sl = pw.scrollLeft, st = pw.scrollTop;
+    mtah.push([mnuq, Math.round((e.clientX - r.left) / r.width * 10000) / 100, Math.round((e.clientY - r.top) / r.height * 10000) / 100]);
+    const x = M.pz.filter(y => y.p === mnuq)[0], n = mtah.concat(M.planlar.nuqta.filter(y => y[0] !== mplan).map(y => [y[1]])).filter(y => y[0] === mnuq).length;
+    if (x && n >= (x.tur === 'LED lenta (metr)' ? 1 : x.jami)) { const k = M.pz.indexOf(x), son = {}; mtah.forEach(y => { son[y[0]] = 1; }); M.planlar.nuqta.forEach(y => { if (y[0] !== mplan) son[y[1]] = 1; }); const kn = M.pz.slice(k + 1).concat(M.pz.slice(0, k)).filter(y => !son[y.p] && mrang(y) !== 'bekor')[0]; mnuq = kn ? kn.p : ''; }
+    xabar = null; mChiz(true); const w = document.getElementById('pw'); w.scrollLeft = sl; w.scrollTop = st; return;
+  }
+  const b = e.target.closest('[data-m]');
+  if (!b) return;
+  const a = b.dataset.m, id = b.dataset.id, v = b.dataset.v, f = mfr[id];
+  let oz = false;
+  try {
+    if (a === 'sex') { bolim = 'sex'; mls('usta_bolim', 'sex'); xabar = null; mnav++; return och(); }
+    if (a === 'montaj') { xabar = null; navbat++; return mOch(); }
+    if (a === 'qayta') { xabar = null; return mOch(); }
+    if (a === 'yangila') return mYangila(true);
+    if (a === 'tab') { if (mtah && !await sora('Saqlanmagan nuqtalar yöqoladi. Davom etilsinmi?')) return; mtah = null; mtab = b.dataset.t; moch = ''; xabar = null; return mChiz(); }
+    if (a === 'ob') { mo = id; moch = ''; mplan = ''; mtah = null; return mYangila(false); }
+    if (a === 'och') { moch = moch === id ? '' : id; return mChiz(true); }
+    if (a === 'fil') { mf = v; moch = ''; return mChiz(true); }
+    if (a === 'q') { f[b.dataset.a] = Math.max(0, Math.min(Number(b.dataset.max), butun(b.parentNode.querySelector('input').value) + Number(b.dataset.q))); return mChiz(true); }
+    if (a === 'kamoch') { f.kamoch = !f.kamoch; return mChiz(true); }
+    if (a === 'kamtur') { f.kam = v; return mChiz(true); }
+    if (a === 'tos') { f.tos = v; return mChiz(true); }
+    if (a === 'ptur') { mfr.tur = v; return mChiz(true); }
+    if (a === 'chat') return mChat();
+    if (a === 'plan') { if (mtah && !await sora('Saqlanmagan nuqtalar yöqoladi. Davom etilsinmi?')) return; mtah = null; mplan = id; moch = ''; mzoom = 1; return mChiz(true); }
+    if (a === 'zoom') { const w = document.getElementById('pw'), x = (w.scrollLeft + w.clientWidth / 2) / w.scrollWidth, y = (w.scrollTop + w.clientHeight / 2) / w.scrollHeight; mzoom = Math.max(1, Math.min(6, mzoom * (Number(b.dataset.q) > 0 ? 1.5 : 1 / 1.5))); mChiz(true); const z = document.getElementById('pw'); z.scrollLeft = x * z.scrollWidth - z.clientWidth / 2; z.scrollTop = y * z.scrollHeight - z.clientHeight / 2; return; }
+    if (a === 'nuq') { const w = document.getElementById('pw'), sl = w.scrollLeft, st = w.scrollTop; if (mtah) mtah.splice(Number(b.dataset.i), 1); else moch = moch === id ? '' : id; mChiz(true); const z = document.getElementById('pw'); z.scrollLeft = sl; z.scrollTop = st; return; }
+    if (a === 'ntah') { mtah = M.planlar.nuqta.filter(n => n[0] === mplan).map(n => [n[1], n[2], n[3]]); const son = {}; M.planlar.nuqta.forEach(n => { son[n[1]] = 1; }); mnuq = (M.pz.filter(y => !son[y.p] && mrang(y) !== 'bekor')[0] || {}).p || ''; moch = ''; return mChiz(true); }
+    if (a === 'nbekor') { mtah = null; return mChiz(true); }
+    if (band) return;
+    oz = band = true; xabar = null;
+    let r = null;
+    if (a === 'royxat') r = await mAmal('royxat', 'royxat', {});
+    if (a === 'bekor') r = await mAmal('bekor' + Date.now(), 'bekor', {});
+    if (a === 'orn') { if (!f.n) throw new Error('Neçta örnatilganini kiriting.'); r = await mAmal('orn' + id + '_' + f.n, 'yoz', { o: mo, tur: 'orn', p: id, n: f.n }); }
+    if (a === 'joy') r = await mAmal('joy' + id, 'yoz', { o: mo, tur: 'joy', p: id });
+    if (a === 'joybut') { if (!mfr.joy) throw new Error('Joyni tanlang.'); r = await mAmal('joyb' + mfr.joy, 'yoz', { o: mo, tur: 'joy', joy: mfr.joy, izoh: mfr.joyizoh || '' }); }
+    if (a === 'kam') { if (!f.kam) throw new Error('Muammo turini tanlang.'); r = await mAmal('kam' + id + f.kam + f.izoh, 'yoz', { o: mo, tur: 'kam', p: id, kam: f.kam, izoh: f.izoh, n: 0 }); }
+    if (a === 'poz') { const o = { o: mo, p: id }, x = M.pz.filter(y => y.p === id)[0]; if (f.tos && f.tos !== x.tos) o.tos = f.tos; if (f.tos === 'Xitoydan kutilmoqda') o.sana = f.sana; if (String(f.yet) !== '') o.yet = f.yet; r = await mAmal('poz' + JSON.stringify(o), 'poz', o, 'Saqlanmoqda…'); delete mfr[id]; }
+    if (a === 'kamyop') { if (!await sora('Yopilsinmi?')) return; r = await mAmal('ky' + id, 'kamyop', { k: id }); }
+    if (a === 'tasdiq') { let s = ''; if (v === '0') { s = prompt('Nima uçun qaytaryapsiz? (montajçiga boradi)', ''); if (s === null) return; } r = await mAmal('t' + id + v, 'tasdiq', { k: id, ha: v === '1', sabab: s }, v === '1' ? 'Jadvalga yozilmoqda…' : ''); }
+    if (a === 'rad') { if (!await sora('Ruxsati olib taşlansinmi?')) return; r = await mAmal('rad' + id, 'odam', { id: id, rol: 'rad' }); }
+    if (a === 'pdf') { r = await mAmal('pdf' + v + Date.now(), 'pdf', { o: mo, tur: v }, 'PDF tayyorlanmoqda…'); }
+    if (a === 'planqosh') { if (!(mfr.plnom || '').trim()) throw new Error('Plan nomini yozing.'); if (!mfr.plrasm) throw new Error('Plan rasmini tanlang.'); r = await mAmal('pl' + mfr.plnom, 'planqosh', { o: mo, nom: mfr.plnom, rasm: mfr.plrasm.d, w: mfr.plrasm.w, h: mfr.plrasm.h }, 'Plan yuklanmoqda…'); mfr.plnom = ''; mfr.plrasm = null; mplan = (M.planlar.plan[M.planlar.plan.length - 1] || {}).id || mplan; }
+    if (a === 'planochir') { if (!await sora('Plan va undagi hamma nuqta öçirilsinmi? Qaytarib bölmaydi.')) return; r = await mAmal('po' + id, 'planochir', { o: mo, id: id }); mls('usta_mp_' + id, null); }
+    if (a === 'nsaqla') { r = await mAmal('n' + Date.now(), 'nuqta', { o: mo, id: mplan, n: mtah }, 'Saqlanmoqda…'); mtah = null; }
+    if (a === 'pozqosh') { r = await mAmal('pq' + [mfr.tur, mfr.ptovar, mfr.polcham, mfr.pjoy, mfr.pjami].join('|'), 'pozqosh', { o: mo, tur: mfr.tur || '', tovar: mfr.ptovar || '', olcham: mfr.polcham || '', joy: mfr.pjoy || '', jami: mfr.pjami || 0, rasm: mfr.prasm ? mfr.prasm.d : '' }); if (mfr.prasm) delete mrasm[mo]; mfr.ptovar = mfr.polcham = mfr.pjami = ''; mfr.prasm = null; }
+    if (a === 'muddat') r = await mAmal('md' + mfr['md' + mo], 'obholat', { o: mo, muddat: mfr['md' + mo] === undefined ? undefined : mfr['md' + mo] });
+    if (a === 'obholat') { if (!await sora(v === '1' ? 'Obyekt qayta oçilsinmi?' : 'Obyekt yopilsinmi? Montajçilarga körinmaydi.')) return; r = await mAmal('oh' + v, 'obholat', { o: mo, faol: v === '1' }); }
+    if (a === 'obqosh') { r = await mAmal('ob' + mfr.obnom, 'obqosh', { nom: mfr.obnom || '', manzil: mfr.obman || '', muddat: mfr.obmud || '' }); mfr.obnom = mfr.obman = mfr.obmud = ''; }
+    if (!r) return;
+    ayt(r.matn || 'Bajarildi', true);
+    if (r.chat) { mfr[id] = undefined; delete mfr[id]; mfr.joyizoh = ''; mChiz(); if (await sora('Endi Usta çatiga rasm yuborasiz. Çat oçilsinmi?')) mChat(); return; }
+    mChiz();
+  } catch (x) { ayt(x.message, false); if (M) mChiz(); else mXato(x.message); }
+  finally { if (oz) band = false; }
+});
+document.addEventListener('input', e => {
+  const i = e.target.dataset.mi, id = e.target.dataset.id, v = e.target.value;
+  if (!i || e.target.type === 'file' || e.target.tagName === 'SELECT') return;
+  if (i === 'izla') { mq = v; document.getElementById('mr').innerHTML = mRoyxat(); return; }
+  if (i === 'muddat') mfr['md' + mo] = v;
+  else if (id && mfr[id]) mfr[id][i] = i === 'n' ? Math.min(Number(e.target.dataset.max), butun(v)) : v; else mfr[i] = v;
+});
+document.addEventListener('change', async e => {
+  const t = e.target, i = t.dataset.mi;
+  if (!i) return;
+  if (i === 'ob') { mo = t.value; moch = ''; mplan = ''; mtah = null; return mYangila(false); }
+  if (i === 'nuq') { mnuq = t.value; return; }
+  if (i === 'joy') { mfr.joy = t.value; return; }
+  if (i === 'n') return mChiz(true);
+  if ((i === 'prasm' || i === 'plrasm') && t.files[0]) { try { mfr[i] = await (i === 'prasm' ? mSiq(t.files[0], 160, 15000) : mSiq(t.files[0], 2200, 520000)); xabar = null; } catch (x) { ayt(x.message, false); } return mChiz(true); }
+  if (i === 'rol' && t.value) { if (band) return; band = true; try { ayt((await mAmal('rol' + t.dataset.id + t.value, 'odam', { id: t.dataset.id, rol: t.value })).matn, true); } catch (x) { ayt(x.message, false); } finally { band = false; } mChiz(true); }
+});
+bolim = mls('usta_bolim') === 'montaj' ? 'montaj' : 'sex';
 och();
 })();
 </script>
