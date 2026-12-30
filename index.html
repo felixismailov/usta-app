@@ -530,7 +530,7 @@ function mtablar() {
 }
 function mChiz(joyida) {
   const y = window.scrollY, xb = xabar ? '<div class="msg ' + (xabar.ok ? 'ok' : 'bad') + '" role="status">' + esc(xabar.t) + '</div>' : '';
-  const bosh = '<div class="row" style="margin-bottom:2px"><div>' + (M.men.sex ? mbtn('sex', '← Sex', { cls: 'sw' }) : '') + '</div>' + mbtn('yangila', '', { cls: 'hl' }).replace('<button', '<button id="mhl"') + '</div>';
+  const bosh = '<div class="row" style="margin-bottom:2px"><div>' + (M.men.sex ? mbtn('sex', '← Işlab çiqariş', { cls: 'sw' }) : '') + '</div>' + mbtn('yangila', '', { cls: 'hl' }).replace('<button', '<button id="mhl"') + '</div>';
   if (!M.men.rol) { nav.hidden = true; app.innerHTML = bosh + xb + mKirish(); return mSoatYoz(); }
   const t = mtablar();
   if (!t.some(x => x[0] === mtab)) mtab = 'umumiy';
@@ -577,7 +577,7 @@ function mSexKarta() {
   const s = M.sex;
   if (!s) return '';
   const m = Math.max(1, ...s.uch.map(x => x.navbat));
-  return '<h2>Sex (işlab çiqariş)</h2><div class="card pad"><div class="tls">' + mTile(s.plan ? mfoiz(s.fakt, s.plan) + '%' : '—', s.plan ? 'bugungi plan: ' + s.fakt + '/' + s.plan : 'bugunga plan yöq') + mTile(s.ochiq, 'oçiq buyurtma') + mTile(s.kechikkan, 'keçikkan', s.kechikkan ? ' yom' : '') + mTile(mfoiz(s.tayyor, s.dona) + '%', 'oçiq işlar tayyorligi') + '</div><p class="mu" style="margin:14px 0 6px">Uçastkalarda navbat kutayotgan dona</p>' +
+  return '<h2>Işlab çiqariş</h2><div class="card pad"><div class="tls">' + mTile(s.plan ? mfoiz(s.fakt, s.plan) + '%' : '—', s.plan ? 'bugungi plan: ' + s.fakt + '/' + s.plan : 'bugunga plan yöq') + mTile(s.ochiq, 'oçiq buyurtma') + mTile(s.kechikkan, 'keçikkan', s.kechikkan ? ' yom' : '') + mTile(mfoiz(s.tayyor, s.dona) + '%', 'oçiq işlar tayyorligi') + '</div><p class="mu" style="margin:14px 0 6px">Uçastkalarda navbat kutayotgan dona</p>' +
     s.uch.map(x => '<div class="hb"><span>' + esc(x.nom) + '</span><div><u style="width:' + (x.navbat / m * 100) + '%"></u></div><b>' + x.navbat + '</b></div>').join('') + '</div>';
 }
 function mUmumiy() {
